@@ -93,3 +93,19 @@ data class Walk(
 
     fun summary() = lockedRails?.let { summaryFor(it, lockedCentered, markIndex) } ?: ""
 }
+
+// 3D view of the slab (Slab3D.kt).
+const val SLAB_THICKNESS = 3.0
+const val MARK_RADIUS = 1.6
+
+/** Scene metres per real metre so the slab fills [fill] of the view width. */
+fun sceneScale(viewWidthMeters: Double, fill: Double = 0.9) = viewWidthMeters * fill / (SLAB_W / 100)
+
+enum class MarkState { PENDING, CURRENT, DONE }
+
+/** Same colouring rule as the 2D plan: marks already made are done, the next one is current. */
+fun markState(w: Walk, i: Int) = when {
+    w.phase != Phase.POSITIONING && i < w.markIndex -> MarkState.DONE
+    w.phase == Phase.TRACING && i == w.markIndex -> MarkState.CURRENT
+    else -> MarkState.PENDING
+}

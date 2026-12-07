@@ -74,14 +74,15 @@ fun HomeStage() {
                 drawCircle(LINE, (FAUCET_DIAMETER / 2 * k).toFloat(), Offset(px(pos.x), pz(pos.z - faucetOffset(sink))), style = Stroke(3f))
                 markPoints(sink).forEachIndexed { i, m ->
                     val c = Offset(px(pos.x + m.x), pz(pos.z + m.z))
-                    when {
-                        walk.phase != Phase.POSITIONING && i < walk.markIndex -> drawCircle(OK, 9f, c)
-                        walk.phase == Phase.TRACING && i == walk.markIndex -> { drawCircle(MARK, 18f, c); drawCircle(Color.Black, 18f, c, style = Stroke(3f)) }
-                        else -> drawCircle(Color.Black, 5f, c)
+                    when (markState(walk, i)) {
+                        MarkState.DONE -> drawCircle(OK, 9f, c)
+                        MarkState.CURRENT -> { drawCircle(MARK, 18f, c); drawCircle(Color.Black, 18f, c, style = Stroke(3f)) }
+                        MarkState.PENDING -> drawCircle(Color.Black, 5f, c)
                     }
                 }
             }
         }
+        Slab3D(sink, pos, walk)
         val railColor = { v: Double -> if (v < shopMin - 1e-6) AMBER else OK }
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             listOf("Front" to rails.front, "Back" to rails.back, "Left" to rails.left, "Right" to rails.right).forEach { (n, v) ->

@@ -40,4 +40,12 @@
     back-right corner" after two Marked and "Done · Front 9.0 cm · Back 9.0 cm · Centered · 5 marks" after five.
     Screenshots: [r1049-mark-walk.png](evidence/r1049-mark-walk.png), [r1049-walk-done.png](evidence/r1049-walk-done.png).
 
-Next: the 3D slab and cutout outline in a Stage beside the window.
+14. 3D slab in a SpatialView inside the window (`content/Slab3D.kt`, MeshResource box/cylinder/sphere + UnlitMaterial).
+    `markState` shared by the 2D plan and the 3D marks; Slab3DTest 2 cases (10/10 total; seen red with
+    `i < w.markIndex` mutated to `<=`). Emulator findings: `EulerAngles` takes degrees (radians gave ~1 deg of tilt);
+    at `dpToLength` width the slab rendered ~1.7x wider than the view, so the fill is 0.35, tuned by eye.
+    `interact act` needs `--package <pkg>` (without it: INVALID_PACKAGE). Screenshots:
+    [r1050-slab-3d.png](evidence/r1050-slab-3d.png), [r1050-slab-3d-walk.png](evidence/r1050-slab-3d-walk.png)
+    (query read "Locked · mark 3 of 5: back-right corner").
+
+Next: the slab at real size in a Stage, then scene understanding.
