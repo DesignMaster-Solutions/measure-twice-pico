@@ -12,7 +12,8 @@ the next mark (four corners, then the faucet hole) is highlighted and named, eac
 fifth ends with the summary of the locked rails ([screenshot](docs/evidence/r1049-mark-walk.png)). The geometry is a straight port of the Lens math
 (`content/Layout.kt`, with the Lock/Marked/Unlock state machine of the Lens controller), checked by `./gradlew testDebugUnitTest` with the same assertions as the Lens self-check.
 Below the plan, the same layout is drawn as a scaled 3D slab in a SpatialView inside the window (`content/Slab3D.kt`: stone box, cutout, faucet hole and the five marks, which turn amber when current and green when done) and follows every nudge, sink change and Marked ([3D slab](docs/evidence/r1050-slab-3d.png), [mid-walk](docs/evidence/r1050-slab-3d-walk.png)).
-Not done yet: plane tracking to sit the 1:1 slab on the real vanity top, hand/eye input, video.
+"On the stone 1:1" opens a mixed Stage with the slab at real size; plane tracking (`content/SlabTop.kt`, `PlaneTrackingManager`) puts it on the counter-height surface it finds (table or cabinet first, at least 40 x 30 cm, 50-120 cm above the detected floor) and falls back to an 86 cm spot when there is none. In the emulator living room it sits on the round table in the window nook, 70.3 cm above the floor ([screenshot](docs/evidence/r1052-slab-on-detected-table.png), [zoom](docs/evidence/r1052-slab-on-detected-table-zoom.png)); that table is far smaller than the slab, the emulator has no vanity.
+Not done yet: turning the slab to the plane's long edge, hand/eye input, video.
 Everything below the "Plan" heading is a plan, not a result.
 
 ## What it does (in the SPECS version)

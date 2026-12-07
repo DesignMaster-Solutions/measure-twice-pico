@@ -121,6 +121,11 @@ fun HomeStage() {
                         .clickable(enabled = enabled) { act() }.padding(horizontal = 20.dp, vertical = 12.dp))
             }
         }
+        if (SharedPlan.stageOpen) {
+            val top = SharedPlan.top
+            Text(if (top != null) "1:1 slab on the ${top.semantic.lowercase()} top found ${fmt(top.aboveFloor * 100.0)} cm above the floor"
+                else "1:1 slab on the 86 cm default spot: no counter-height surface found yet", color = Color(0xFF9DA7B3), fontSize = 16.sp)
+        }
     }
 }
 

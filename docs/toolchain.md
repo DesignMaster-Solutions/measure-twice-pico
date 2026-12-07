@@ -59,4 +59,17 @@
     [r1051-stage-1to1.png](evidence/r1051-stage-1to1.png), [r1051-stage-1to1-walk.png](evidence/r1051-stage-1to1-walk.png)
     (query read "Locked · mark 3 of 5: back-right corner").
 
-Next: plane tracking to snap the slab onto the real vanity top, then the video.
+16. Plane tracking (`content/SlabTop.kt` + `trackTop()` in `SlabStage.kt`): `PlaneTrackingManager.subscribeAnchorUpdate`
+    + `start()` while the Stage is open, `com.picovr.permission.SPATIAL_DATA` in the manifest and asked in
+    `LaunchActivity` (`adb shell pm grant` in the emulator). SlabTopTest 4 cases (16/16 total; seen red with the TABLE
+    exception, the size floor and the floor offset each mutated). What the PICO Emulator 6.3.0 living room sends (30
+    planes, logged under the `MTPlane` tag): the table tops come as `TABLE HORIZONTAL_DOWNWARD`, some ceilings as
+    `VERTICAL` or `HORIZONTAL_UPWARD`, the floor at y = 0.40 m, and the first "table" is a 17 x 17 cm side table. So:
+    height counts from the largest FLOOR plane, a table counts in either horizontal direction, and a top must be at
+    least 40 x 30 cm. Anchor positions are in the Stage frame of the moment the Stage opened (the same table read
+    (-4.25, 1.10, -3.37) and (-0.15, 1.10, -5.42) after the camera turned). The window line reads "1:1 slab on the
+    table top found 70.3 cm above the floor"; `pico-cli camera move --text "reset then move forward 2 m ..."` then
+    "turn left 72 degrees" framed it ([r1052-slab-on-detected-table.png](evidence/r1052-slab-on-detected-table.png)).
+    `camera move` rejects "forward 3 meters" (needs "move forward 3 m").
+
+Next: turn the slab to the plane's long edge, then the video.

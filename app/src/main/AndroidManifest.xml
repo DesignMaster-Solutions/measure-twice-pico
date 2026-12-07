@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Plane tracking: the slab snaps onto the real vanity top (runtime permission, asked at launch). -->
+    <uses-permission android:name="com.picovr.permission.SPATIAL_DATA" />
+
     <application
         android:name=".platform.SpatialApplication"
         android:dataExtractionRules="@xml/data_extraction_rules"
