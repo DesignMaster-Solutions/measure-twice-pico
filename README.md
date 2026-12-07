@@ -12,7 +12,7 @@ the next mark (four corners, then the faucet hole) is highlighted and named, eac
 fifth ends with the summary of the locked rails ([screenshot](docs/evidence/r1049-mark-walk.png)). The geometry is a straight port of the Lens math
 (`content/Layout.kt`, with the Lock/Marked/Unlock state machine of the Lens controller), checked by `./gradlew testDebugUnitTest` with the same assertions as the Lens self-check.
 Below the plan, the same layout is drawn as a scaled 3D slab in a SpatialView inside the window (`content/Slab3D.kt`: stone box, cutout, faucet hole and the five marks, which turn amber when current and green when done) and follows every nudge, sink change and Marked ([3D slab](docs/evidence/r1050-slab-3d.png), [mid-walk](docs/evidence/r1050-slab-3d-walk.png)).
-Not done yet: the slab at real size in a Stage, scene understanding, hand/eye input, video.
+Not done yet: plane tracking to sit the 1:1 slab on the real vanity top, hand/eye input, video.
 Everything below the "Plan" heading is a plan, not a result.
 
 ## What it does (in the SPECS version)

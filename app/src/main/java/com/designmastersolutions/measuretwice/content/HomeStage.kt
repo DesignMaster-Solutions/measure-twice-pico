@@ -14,15 +14,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pico.spatial.ui.design.Text
@@ -36,14 +35,17 @@ private val MARK = Color(0xFFFFF28C)
 /** Slab top seen from above: the emulator fallback for the slab that scene understanding will find. */
 @Composable
 fun HomeStage() {
-    var sinkIndex by remember { mutableIntStateOf(2) }
-    val sink = SINKS[sinkIndex]
-    var pos by remember(sinkIndex) { mutableStateOf(startPosition(sink)) }
+    val plan = SharedPlan.plan
+    val sinkIndex = plan.sinkIndex
+    val sink = plan.sink
+    val pos = plan.pos
+    val walk = plan.walk
+    fun update(p: Plan) { SharedPlan.plan = p }
     val rails = railsFor(sink, pos.x, pos.z)
     val shopMin = SHOP_MIN_DEFAULT
-    var walk by remember(sinkIndex) { mutableStateOf(Walk()) }
+    val context = LocalContext.current
     val positioning = walk.phase == Phase.POSITIONING
-    fun nudge(dx: Double, dz: Double) { if (positioning) pos = clampPosition(sink, pos.x + dx, pos.z + dz) }
+    fun nudge(dx: Double, dz: Double) { if (positioning) update(plan.copy(pos = clampPosition(sink, pos.x + dx, pos.z + dz))) }
 
     Column(
         Modifier.width(900.dp).background(Color(0xFF14161A), RoundedCornerShape(24.dp)).padding(24.dp),
@@ -54,7 +56,7 @@ fun HomeStage() {
             SINKS.forEachIndexed { i, s ->
                 Column(
                     Modifier.background(if (i == sinkIndex) LINE else Color(0xFF2A2E35), RoundedCornerShape(12.dp))
-                        .clickable(enabled = positioning) { sinkIndex = i }.padding(14.dp),
+                        .clickable(enabled = positioning) { update(plan.selectSink(i)) }.padding(14.dp),
                 ) {
                     Text(s.name, color = Color.White, fontSize = 20.sp)
                     Text("${s.w.toInt()} x ${s.h.toInt()} cm · ${s.inches}", color = Color(0xFFC9D1D9), fontSize = 16.sp)
@@ -92,7 +94,7 @@ fun HomeStage() {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             listOf("Left 1 cm" to { nudge(-1.0, 0.0) }, "Right 1 cm" to { nudge(1.0, 0.0) },
                 "Back 1 cm" to { nudge(0.0, -1.0) }, "Front 1 cm" to { nudge(0.0, 1.0) },
-                "Center" to { pos = clampPosition(sink, 0.0, pos.z) }).forEach { (label, act) ->
+                "Center" to { update(plan.copy(pos = clampPosition(sink, 0.0, pos.z))) }).forEach { (label, act) ->
                 Text(label, color = Color.White, fontSize = 18.sp,
                     modifier = Modifier.background(Color(0xFF2A2E35), RoundedCornerShape(10.dp)).clickable { act() }.padding(12.dp))
             }
@@ -106,12 +108,13 @@ fun HomeStage() {
         }
         Text(status, color = if (walk.phase != Phase.POSITIONING || lockOk) OK else AMBER, fontSize = 18.sp)
         val actions = when (walk.phase) {
-            Phase.POSITIONING -> listOf("Lock" to { walk = walk.lock(rails, isCentered(rails, 0.5), shopMin) })
-            Phase.TRACING -> listOf("Marked" to { walk = walk.marked() }, "Unlock" to { walk = walk.unlock() })
-            Phase.DONE -> listOf("New layout" to { walk = Walk(); pos = startPosition(sink) })
+            Phase.POSITIONING -> listOf("Lock" to { update(plan.copy(walk = walk.lock(rails, isCentered(rails, 0.5), shopMin))) })
+            Phase.TRACING -> listOf("Marked" to { update(plan.copy(walk = walk.marked())) }, "Unlock" to { update(plan.copy(walk = walk.unlock())) })
+            Phase.DONE -> listOf("New layout" to { update(plan.copy(walk = Walk(), pos = startPosition(sink))) })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            actions.forEach { (label, act) ->
+            val stageLabel = if (SharedPlan.stageOpen) "Close 1:1" else "On the stone 1:1"
+            (actions + (stageLabel to { toggleStage(context) })).forEach { (label, act) ->
                 val enabled = label != "Lock" || lockOk
                 Text(label, color = if (enabled) Color.White else Color(0xFF6E7681), fontSize = 20.sp,
                     modifier = Modifier.background(if (enabled) LINE else Color(0xFF2A2E35), RoundedCornerShape(10.dp))

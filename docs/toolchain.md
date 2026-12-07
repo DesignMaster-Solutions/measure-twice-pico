@@ -48,4 +48,15 @@
     [r1050-slab-3d.png](evidence/r1050-slab-3d.png), [r1050-slab-3d-walk.png](evidence/r1050-slab-3d-walk.png)
     (query read "Locked · mark 3 of 5: back-right corner").
 
-Next: the slab at real size in a Stage, then scene understanding.
+15. Slab at real size in a Stage (`content/SlabStage.kt`): `Stage("SlabStage")` declared next to the window in
+    `mainApp`, opened by "On the stone 1:1" with `context.openStage(id, StageStyle.Mixed)` (passthrough, so no
+    skybox/IBL). Same `SlabScene` at scale 1.0 and no tilt, at 86 cm vanity height 0.9 m ahead. The window and the
+    Stage read one `Plan` (`SharedPlan`); PlanTest 2 cases (12/12 total; seen red with the walk guard in
+    `selectSink` mutated). Findings: `openStage` is an extension on `Context`; Stage origin is the floor under the
+    headset but a SpatialView origin is its own bounding-box centre, so the spot goes through
+    `root.convertPositionFrom(spot, null)` (without it the slab sat under the floor); `pico-cli camera move
+    --text "look down 35 degrees" --screenshot` frames it. Screenshots:
+    [r1051-stage-1to1.png](evidence/r1051-stage-1to1.png), [r1051-stage-1to1-walk.png](evidence/r1051-stage-1to1-walk.png)
+    (query read "Locked · mark 3 of 5: back-right corner").
+
+Next: plane tracking to snap the slab onto the real vanity top, then the video.

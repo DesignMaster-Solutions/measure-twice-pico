@@ -109,3 +109,9 @@ fun markState(w: Walk, i: Int) = when {
     w.phase == Phase.TRACING && i == w.markIndex -> MarkState.CURRENT
     else -> MarkState.PENDING
 }
+
+/** Everything the window and the 1:1 Stage both draw. A sink change resets the layout, and is ignored mid-walk. */
+data class Plan(val sinkIndex: Int = 2, val pos: Point2 = startPosition(SINKS[2]), val walk: Walk = Walk()) {
+    val sink get() = SINKS[sinkIndex]
+    fun selectSink(i: Int) = if (walk.phase != Phase.POSITIONING) this else Plan(i, startPosition(SINKS[i]), Walk())
+}

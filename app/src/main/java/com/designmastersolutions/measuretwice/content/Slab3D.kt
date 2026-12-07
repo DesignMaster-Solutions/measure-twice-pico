@@ -32,7 +32,7 @@ private fun Entity.place(x: Float, y: Float, z: Float, sx: Float, sy: Float, sz:
     }
 }
 
-private class SlabScene {
+internal class SlabScene(tiltDeg: Float = 40f) {
     val stone = unlit(0.91f, 0.89f, 0.86f)
     val blue = unlit(0.12f, 0.44f, 0.92f)
     val markMats = List(5) { unlit(0f, 0f, 0f) }
@@ -50,7 +50,7 @@ private class SlabScene {
         listOf(slab, cutRect, cutOval, faucet).forEach(root::addChild)
         marks.forEach(root::addChild)
         // Tip the top toward the viewer so the cutout reads as a plan on stone, not an edge.
-        root.components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(40f, 0f, 0f)) // degrees (radians gave ~1 deg in the emulator)
+        root.components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(tiltDeg, 0f, 0f)) // degrees (radians gave ~1 deg in the emulator)
     }
 
     fun update(s: Double, sink: Sink, pos: Point2, walk: Walk) {
