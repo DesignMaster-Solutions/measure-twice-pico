@@ -15,4 +15,4 @@
 5. `pico-cli emulator install --yes` (without `--yes` it stops for confirmation, rc 3): 2.3 GB, checksum verified,
    PICO Emulator 6.3.0 at `~/Library/PICO/sdk/6.3/emulator`, rc 0. `emulator doctor` now reports the bundle ok.
 
-Next: emulator bundle, `pico-cli project create` for a Spatial SDK template, first run in the emulator.
+Next: `pico-cli project create` for a Spatial SDK template, first run in the emulator.
