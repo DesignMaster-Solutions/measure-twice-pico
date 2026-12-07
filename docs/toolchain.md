@@ -29,4 +29,9 @@
     [docs/evidence/first-run-emulator.png](evidence/first-run-emulator.png) (resized to 1280 px wide). The stage
     is empty; what shows is the system home and the "Back to Home" control of an immersive stage.
 
-Next: port the slab stand-in, the three sink cards and the rail labels into `HomeStage.kt`.
+12. Launch container switched from the template Stage to a default WindowContainer (manifest
+    `pico.spatial.windowcontainer.*`; a 2D Compose tree under `DefaultStage` rendered nothing visible).
+    `./gradlew testDebugUnitTest` 6/6 (LayoutTest 5, seen red with `canLock` mutated), install + launch,
+    `pico-cli capture screenshot --spatial` → [docs/evidence/r1048-sink-cards-rails.png](evidence/r1048-sink-cards-rails.png).
+
+Next: the 3D slab and cutout outline in a Stage beside the window; pencil-mark walk (5 marks).

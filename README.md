@@ -4,10 +4,13 @@ Port of [Measure Twice](https://github.com/DesignMaster-Solutions/measure-twice)
 fabricators, to the PICO Platform for the [PICO Space Program](https://pico-space-program.devpost.com/)
 (Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
 
-Status, 7 Dec 2026: the Spatial SDK 6.3.4 project (stage template) builds and launches in the PICO
-Emulator 6.3.0, with an empty stage and none of the Measure Twice features yet
-([first-run screenshot](docs/evidence/first-run-emulator.png)). Everything below the "Plan" heading is a plan,
-not a result.
+Status, 7 Dec 2026: the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
+the slab stand-in seen from above (122 x 56 cm), the three sample sink cards, the four rail distances, 1 cm nudges
+and the shop-minimum check that blocks the lock (amber when a front/back rail is under 7.5 cm)
+([screenshot](docs/evidence/r1048-sink-cards-rails.png)). The geometry is a straight port of the Lens math
+(`content/Layout.kt`), checked by `./gradlew testDebugUnitTest` with the same assertions as the Lens self-check.
+Not done yet: the 3D slab in a Stage, scene understanding, hand/eye input, the pencil-mark walk, video.
+Everything below the "Plan" heading is a plan, not a result.
 
 ## What it does (in the SPECS version)
 

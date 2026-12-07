@@ -1,0 +1,72 @@
+package com.designmastersolutions.measuretwice.content
+
+import kotlin.math.abs
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+
+// Port of MeasureTwiceLayout.ts from the SPECS Lens: pure geometry, no scene access.
+// Slab-top local, in cm: x right, z toward the user (front edge at +SLAB_D/2).
+
+enum class SinkShape { OVAL, RECT }
+
+data class Sink(val name: String, val shape: SinkShape, val w: Double, val h: Double, val radius: Double, val inches: String)
+
+// Sample sizes from the design brief (not a manufacturer's template).
+val SINKS = listOf(
+    Sink("Oval", SinkShape.OVAL, 43.0, 36.0, 0.0, "17 x 14 in"),
+    Sink("Rectangle", SinkShape.RECT, 46.0, 33.0, 2.0, "18 x 13 in"),
+    Sink("Large rectangle", SinkShape.RECT, 53.0, 38.0, 2.0, "21 x 15 in"),
+)
+
+const val SLAB_W = 122.0
+const val SLAB_D = 56.0
+const val FAUCET_DIAMETER = 3.5
+const val FAUCET_GAP = 5.0
+const val SHOP_MIN_DEFAULT = 7.5 // sample shop rule for front/back rails
+
+data class Rails(val front: Double, val back: Double, val left: Double, val right: Double)
+data class Point2(val x: Double, val z: Double)
+
+fun faucetOffset(s: Sink) = s.h / 2 + FAUCET_GAP + FAUCET_DIAMETER / 2
+
+fun railsFor(s: Sink, x: Double, z: Double) = Rails(
+    front = SLAB_D / 2 - (z + s.h / 2),
+    back = z - s.h / 2 + SLAB_D / 2,
+    left = x - s.w / 2 + SLAB_W / 2,
+    right = SLAB_W / 2 - (x + s.w / 2),
+)
+
+/** Keeps the cutout and the faucet hole on the slab. */
+fun clampPosition(s: Sink, x: Double, z: Double): Point2 {
+    val maxX = SLAB_W / 2 - s.w / 2
+    val minZ = -SLAB_D / 2 + faucetOffset(s) + FAUCET_DIAMETER / 2
+    val maxZ = SLAB_D / 2 - s.h / 2
+    return Point2(min(maxX, max(-maxX, x)), min(maxZ, max(minZ, z)))
+}
+
+fun startPosition(s: Sink) = clampPosition(s, 0.0, 0.0)
+
+/** The five pencil marks in order: four corners (oval: front, right, back, left) then the faucet hole. */
+fun markPoints(s: Sink): List<Point2> {
+    val hw = s.w / 2
+    val hh = s.h / 2
+    val corners = if (s.shape == SinkShape.OVAL) {
+        listOf(Point2(0.0, hh), Point2(hw, 0.0), Point2(0.0, -hh), Point2(-hw, 0.0))
+    } else {
+        listOf(Point2(-hw, hh), Point2(hw, hh), Point2(hw, -hh), Point2(-hw, -hh))
+    }
+    return corners + Point2(0.0, -faucetOffset(s))
+}
+
+fun fmt(v: Double): String = "%.1f".format(java.util.Locale.US, (v * 10).roundToInt() / 10.0)
+
+fun isCentered(r: Rails, tolerance: Double) = abs(r.left - r.right) <= tolerance + 1e-6
+
+/** Front/back rails thinner than the shop minimum block the lock, as in the Lens. */
+fun canLock(r: Rails, shopMin: Double) = r.front >= shopMin - 1e-6 && r.back >= shopMin - 1e-6
+
+fun summaryFor(r: Rails, centered: Boolean, marks: Int): String {
+    val lr = if (centered) "Centered" else "Off-center ${fmt(abs(r.left - r.right) / 2)} cm"
+    return "Front ${fmt(r.front)} cm · Back ${fmt(r.back)} cm · $lr · $marks marks"
+}
