@@ -31,6 +31,7 @@ private val STONE = Color(0xFFE8E4DC)
 private val LINE = Color(0xFF1F6FEB)
 private val AMBER = Color(0xFFD97706)
 private val OK = Color(0xFF15803D)
+private val MARK = Color(0xFFFFF28C)
 
 /** Slab top seen from above: the emulator fallback for the slab that scene understanding will find. */
 @Composable
@@ -40,7 +41,9 @@ fun HomeStage() {
     var pos by remember(sinkIndex) { mutableStateOf(startPosition(sink)) }
     val rails = railsFor(sink, pos.x, pos.z)
     val shopMin = SHOP_MIN_DEFAULT
-    fun nudge(dx: Double, dz: Double) { pos = clampPosition(sink, pos.x + dx, pos.z + dz) }
+    var walk by remember(sinkIndex) { mutableStateOf(Walk()) }
+    val positioning = walk.phase == Phase.POSITIONING
+    fun nudge(dx: Double, dz: Double) { if (positioning) pos = clampPosition(sink, pos.x + dx, pos.z + dz) }
 
     Column(
         Modifier.width(900.dp).background(Color(0xFF14161A), RoundedCornerShape(24.dp)).padding(24.dp),
@@ -51,7 +54,7 @@ fun HomeStage() {
             SINKS.forEachIndexed { i, s ->
                 Column(
                     Modifier.background(if (i == sinkIndex) LINE else Color(0xFF2A2E35), RoundedCornerShape(12.dp))
-                        .clickable { sinkIndex = i }.padding(14.dp),
+                        .clickable(enabled = positioning) { sinkIndex = i }.padding(14.dp),
                 ) {
                     Text(s.name, color = Color.White, fontSize = 20.sp)
                     Text("${s.w.toInt()} x ${s.h.toInt()} cm · ${s.inches}", color = Color(0xFFC9D1D9), fontSize = 16.sp)
@@ -69,7 +72,14 @@ fun HomeStage() {
                 if (sink.shape == SinkShape.OVAL) drawOval(LINE, tl, sz, style = Stroke(4f))
                 else drawRoundRect(LINE, tl, sz, androidx.compose.ui.geometry.CornerRadius((sink.radius * k).toFloat()), Stroke(4f))
                 drawCircle(LINE, (FAUCET_DIAMETER / 2 * k).toFloat(), Offset(px(pos.x), pz(pos.z - faucetOffset(sink))), style = Stroke(3f))
-                markPoints(sink).forEach { m -> drawCircle(Color.Black, 5f, Offset(px(pos.x + m.x), pz(pos.z + m.z))) }
+                markPoints(sink).forEachIndexed { i, m ->
+                    val c = Offset(px(pos.x + m.x), pz(pos.z + m.z))
+                    when {
+                        walk.phase != Phase.POSITIONING && i < walk.markIndex -> drawCircle(OK, 9f, c)
+                        walk.phase == Phase.TRACING && i == walk.markIndex -> { drawCircle(MARK, 18f, c); drawCircle(Color.Black, 18f, c, style = Stroke(3f)) }
+                        else -> drawCircle(Color.Black, 5f, c)
+                    }
+                }
             }
         }
         val railColor = { v: Double -> if (v < shopMin - 1e-6) AMBER else OK }
@@ -87,10 +97,31 @@ fun HomeStage() {
             }
         }
         val lockOk = canLock(rails, shopMin)
-        Text(
-            if (lockOk) "Rails clear the ${fmt(shopMin)} cm shop minimum · " + summaryFor(rails, isCentered(rails, 0.5), 0)
-            else "Front or back rail under the ${fmt(shopMin)} cm shop minimum: lock blocked",
-            color = if (lockOk) OK else AMBER, fontSize = 18.sp,
-        )
+        val status = when (walk.phase) {
+            Phase.POSITIONING -> if (lockOk) "Rails clear the ${fmt(shopMin)} cm shop minimum · " + summaryFor(rails, isCentered(rails, 0.5), 0)
+                else "Front or back rail under the ${fmt(shopMin)} cm shop minimum: lock blocked"
+            Phase.TRACING -> "Locked · mark ${walk.markIndex + 1} of 5: " + MARK_NAMES[if (sink.shape == SinkShape.OVAL) 1 else 0][walk.markIndex]
+            Phase.DONE -> "Done · " + walk.summary()
+        }
+        Text(status, color = if (walk.phase != Phase.POSITIONING || lockOk) OK else AMBER, fontSize = 18.sp)
+        val actions = when (walk.phase) {
+            Phase.POSITIONING -> listOf("Lock" to { walk = walk.lock(rails, isCentered(rails, 0.5), shopMin) })
+            Phase.TRACING -> listOf("Marked" to { walk = walk.marked() }, "Unlock" to { walk = walk.unlock() })
+            Phase.DONE -> listOf("New layout" to { walk = Walk(); pos = startPosition(sink) })
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            actions.forEach { (label, act) ->
+                val enabled = label != "Lock" || lockOk
+                Text(label, color = if (enabled) Color.White else Color(0xFF6E7681), fontSize = 20.sp,
+                    modifier = Modifier.background(if (enabled) LINE else Color(0xFF2A2E35), RoundedCornerShape(10.dp))
+                        .clickable(enabled = enabled) { act() }.padding(horizontal = 20.dp, vertical = 12.dp))
+            }
+        }
     }
 }
+
+// Order matches markPoints(): rect corners front-left, front-right, back-right, back-left; oval front, right, back, left.
+private val MARK_NAMES = listOf(
+    listOf("front-left corner", "front-right corner", "back-right corner", "back-left corner", "faucet hole"),
+    listOf("front of the oval", "right of the oval", "back of the oval", "left of the oval", "faucet hole"),
+)

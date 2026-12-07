@@ -7,9 +7,11 @@ fabricators, to the PICO Platform for the [PICO Space Program](https://pico-spac
 Status, 7 Dec 2026: the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
 the slab stand-in seen from above (122 x 56 cm), the three sample sink cards, the four rail distances, 1 cm nudges
 and the shop-minimum check that blocks the lock (amber when a front/back rail is under 7.5 cm)
-([screenshot](docs/evidence/r1048-sink-cards-rails.png)). The geometry is a straight port of the Lens math
-(`content/Layout.kt`), checked by `./gradlew testDebugUnitTest` with the same assertions as the Lens self-check.
-Not done yet: the 3D slab in a Stage, scene understanding, hand/eye input, the pencil-mark walk, video.
+([screenshot](docs/evidence/r1048-sink-cards-rails.png)). Lock freezes the layout and starts the pencil-mark walk:
+the next mark (four corners, then the faucet hole) is highlighted and named, each "Marked" moves it on, and the
+fifth ends with the summary of the locked rails ([screenshot](docs/evidence/r1049-mark-walk.png)). The geometry is a straight port of the Lens math
+(`content/Layout.kt`, with the Lock/Marked/Unlock state machine of the Lens controller), checked by `./gradlew testDebugUnitTest` with the same assertions as the Lens self-check.
+Not done yet: the 3D slab in a Stage, scene understanding, hand/eye input, video.
 Everything below the "Plan" heading is a plan, not a result.
 
 ## What it does (in the SPECS version)

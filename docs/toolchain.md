@@ -34,4 +34,10 @@
     `./gradlew testDebugUnitTest` 6/6 (LayoutTest 5, seen red with `canLock` mutated), install + launch,
     `pico-cli capture screenshot --spatial` → [docs/evidence/r1048-sink-cards-rails.png](evidence/r1048-sink-cards-rails.png).
 
-Next: the 3D slab and cutout outline in a Stage beside the window; pencil-mark walk (5 marks).
+13. Pencil-mark walk: `Walk` (Lock/Marked/Unlock, ported from MeasureTwiceController.ts) + WalkTest 2 cases
+    (8/8 total; seen red with `next >= markCount` mutated to `>`). Driven in the emulator with
+    `pico-cli interact act --text Lock|Marked --action click`; `interact query` read "Locked · mark 3 of 5:
+    back-right corner" after two Marked and "Done · Front 9.0 cm · Back 9.0 cm · Centered · 5 marks" after five.
+    Screenshots: [r1049-mark-walk.png](evidence/r1049-mark-walk.png), [r1049-walk-done.png](evidence/r1049-walk-done.png).
+
+Next: the 3D slab and cutout outline in a Stage beside the window.

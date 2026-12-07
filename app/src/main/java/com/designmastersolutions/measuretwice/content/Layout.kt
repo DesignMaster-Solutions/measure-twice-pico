@@ -70,3 +70,26 @@ fun summaryFor(r: Rails, centered: Boolean, marks: Int): String {
     val lr = if (centered) "Centered" else "Off-center ${fmt(abs(r.left - r.right) / 2)} cm"
     return "Front ${fmt(r.front)} cm · Back ${fmt(r.back)} cm · $lr · $marks marks"
 }
+
+enum class Phase { POSITIONING, TRACING, DONE }
+
+/** Lock / Marked / Unlock state machine from MeasureTwiceController.ts (no findSlab step: the slab is given). */
+data class Walk(
+    val phase: Phase = Phase.POSITIONING,
+    val markIndex: Int = 0,
+    val lockedRails: Rails? = null,
+    val lockedCentered: Boolean = false,
+) {
+    fun lock(r: Rails, centered: Boolean, shopMin: Double) =
+        if (phase == Phase.POSITIONING && canLock(r, shopMin)) Walk(Phase.TRACING, 0, r, centered) else this
+
+    fun unlock() = if (phase == Phase.TRACING) Walk() else this
+
+    fun marked(markCount: Int = 5): Walk {
+        if (phase != Phase.TRACING) return this
+        val next = markIndex + 1
+        return copy(phase = if (next >= markCount) Phase.DONE else Phase.TRACING, markIndex = next)
+    }
+
+    fun summary() = lockedRails?.let { summaryFor(it, lockedCentered, markIndex) } ?: ""
+}
