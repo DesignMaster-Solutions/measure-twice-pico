@@ -4,7 +4,9 @@ Port of [Measure Twice](https://github.com/DesignMaster-Solutions/measure-twice)
 fabricators, to the PICO Platform for the [PICO Space Program](https://pico-space-program.devpost.com/)
 (Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
 
-Status, 7 Dec 2026: scope and toolchain only. No app code yet. Everything below the "Plan" heading is a plan,
+Status, 7 Dec 2026: the Spatial SDK 6.3.4 project (stage template) builds and launches in the PICO
+Emulator 6.3.0, with an empty stage and none of the Measure Twice features yet
+([first-run screenshot](docs/evidence/first-run-emulator.png)). Everything below the "Plan" heading is a plan,
 not a result.
 
 ## What it does (in the SPECS version)
