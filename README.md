@@ -1,0 +1,52 @@
+# Measure Twice for PICO (port in progress)
+
+Port of [Measure Twice](https://github.com/DesignMaster-Solutions/measure-twice), a SPECS Lens for stone
+fabricators, to the PICO Platform for the [PICO Space Program](https://pico-space-program.devpost.com/)
+(Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
+
+Status, 7 Dec 2026: scope and toolchain only. No app code yet. Everything below the "Plan" heading is a plan,
+not a result.
+
+## What it does (in the SPECS version)
+
+Before an irreversible cut, it lays an undermount sink cutout at real size on a vanity top blank, writes the
+distance to each edge on the stone, flags a rail thinner than the shop minimum, and walks the installer through
+the pencil marks corner by corner, hands free. The SPECS version runs in the Lens Studio preview only (7/7 LEAF
+done criteria pass there); nothing was tried on glasses.
+
+## Why PICO
+
+The SPECS version had to fake the slab: a virtual 122 x 56 cm stand-in. The PICO Platform gives what the shop
+version needs and the Lens did not have: passthrough with scene understanding to find the real slab top and its
+edges, hand tracking for the pencil-mark walk, and eye-hand input so "Marked" does not need a free hand.
+
+## Plan
+
+Track: PICO Spatial SDK (Android/Kotlin), built with the PICO CLI and an AI coding agent (Claude Code with the
+PICO plugin installed by `pico-cli setup`), run in the official PICO Emulator.
+
+What gets ported, and what is new in the Submission Period (after 18 Nov 2026):
+
+| SPECS Lens (before 18 Nov) | PICO port (new) |
+|---|---|
+| Virtual slab stand-in | Slab top found by scene understanding; stand-in kept as fallback in the emulator |
+| Three sample sink cards | Same three samples, as spatial UI cards |
+| Rail distances written on the stone | Same, as world-anchored labels |
+| Shop minimum slider (7.5 cm sample) | Same |
+| "Marked" button | Eye-hand select, button kept |
+| LEAF scenarios (7 done criteria) | Same 7 criteria as emulator checks driven by `pico-cli interact` and `capture` |
+
+Done = the 7 criteria from the SPECS design brief pass in the PICO Emulator, with screenshots from
+`pico-cli capture`, and a video of the emulator run (real capture, no generated footage, as the rules ask).
+
+## Honest limits (expected)
+
+- No PICO headset here: emulator only, as the program allows ("No Headset Needed").
+- Scene understanding in the emulator uses its virtual rooms, not a real slab.
+- Sink sizes and the shop minimum are samples, not an industry standard.
+
+## Toolchain log
+
+See [docs/toolchain.md](docs/toolchain.md).
+
+License: MIT
