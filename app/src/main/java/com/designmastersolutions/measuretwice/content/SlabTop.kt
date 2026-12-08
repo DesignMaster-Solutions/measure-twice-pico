@@ -1,9 +1,10 @@
 package com.designmastersolutions.measuretwice.content
 
 import kotlin.math.abs
+import kotlin.math.atan2
 
 /** A detected plane reduced to what choosing the vanity top needs (Stage space, meters). */
-data class TopCandidate(val semantic: String, val upward: Boolean, val x: Float, val y: Float, val z: Float, val w: Float, val d: Float, val aboveFloor: Float = y)
+data class TopCandidate(val semantic: String, val upward: Boolean, val x: Float, val y: Float, val z: Float, val w: Float, val d: Float, val aboveFloor: Float = y, val yawDeg: Float = 0f)
 
 /**
  * Upward horizontal face, or a table reported horizontal either way: PICO Emulator 6.3.0 sends its table top as
@@ -25,4 +26,16 @@ fun pickTop(planes: Collection<TopCandidate>): TopCandidate? {
     return planes.map { it.copy(aboveFloor = it.y - floor) }
         .filter { it.upward && it.aboveFloor in 0.5f..1.2f && maxOf(it.w, it.d) >= 0.4f && minOf(it.w, it.d) >= 0.3f }
         .minWithOrNull(compareBy<TopCandidate>({ it.semantic !in WORK_TOPS }, { abs(it.aboveFloor - VANITY_HEIGHT) }, { -it.w * it.d }))
+}
+
+/**
+ * Yaw (degrees about +Y, X toward -Z) that lays the slab's long side (its X) along the plane's long edge.
+ * (ax, az) = the plane's local X axis in Stage space, projected on the floor; w is measured along it, d across it.
+ * The slab is symmetric, so the result is folded into [-90, 90).
+ */
+fun slabYawDeg(ax: Float, az: Float, w: Float, d: Float): Float {
+    if (ax == 0f && az == 0f) return 0f
+    var deg = Math.toDegrees(atan2(-az, ax).toDouble()).toFloat() + if (d > w) 90f else 0f
+    deg = ((deg + 90f) % 180f + 180f) % 180f - 90f
+    return deg
 }

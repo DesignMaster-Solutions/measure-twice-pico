@@ -36,4 +36,13 @@ class SlabTopTest {
         assertEquals(low, pickTop(listOf(bed, low)))
         assertEquals(bed, pickTop(listOf(bed, p("SOFA", 0.45f))))
     }
+
+    @Test fun slabLongSideFollowsThePlaneLongEdge() {
+        assertEquals(0f, slabYawDeg(1f, 0f, 1.2f, 0.6f), 1e-3f)       // plane X = Stage X, long along X
+        assertEquals(-90f, slabYawDeg(1f, 0f, 0.6f, 1.2f), 1e-3f)     // long across X -> quarter turn
+        assertEquals(30f, slabYawDeg(0.866f, -0.5f, 1.2f, 0.6f), 1e-2f) // plane turned 30 deg (X toward -Z)
+        assertEquals(30f, slabYawDeg(-0.866f, 0.5f, 1.2f, 0.6f), 1e-2f) // same edge, axis flipped: symmetric slab
+        assertEquals(-60f, slabYawDeg(0.866f, -0.5f, 0.6f, 1.2f), 1e-2f)
+        assertEquals(0f, slabYawDeg(0f, 0f, 1f, 2f), 1e-6f)           // degenerate axis keeps the fixed heading
+    }
 }

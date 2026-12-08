@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.pico.spatial.core.ecs.TransformComponent
+import com.pico.spatial.core.math.EulerAngles
 import com.pico.spatial.core.math.Vector3
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.platform.containers.OpenStageResult
@@ -40,7 +41,6 @@ fun toggleStage(context: Context) = CoroutineScope(Dispatchers.Default).launch {
 // Fallback until plane tracking reports a counter-height surface: standard 86 cm vanity height, 0.9 m ahead.
 private val SLAB_SPOT = Vector3(0f, VANITY_HEIGHT, -0.9f)
 
-// shortcut: centres the slab on the plane without turning it to the plane's long edge; align yaw when tried on a headset.
 private fun spotFor(top: TopCandidate?) = top?.let { Vector3(it.x, it.y, it.z) } ?: SLAB_SPOT
 
 /** Plane anchors -> SharedPlan.top while the Stage is open (needs Full Space and SPATIAL_DATA). */
@@ -49,10 +49,15 @@ private fun trackTop(): () -> Unit {
     val sub = PlaneTrackingManager.subscribeAnchorUpdate { u ->
         val a = u.anchor
         if (u.event == AnchorUpdate.Event.REMOVED) planes.remove(a.anchorUUID)
-        else planes[a.anchorUUID] = TopCandidate(a.semantics.name, isTopFace(a.semantics.name, a.planeOrientation.name),
-            a.transform.position.x, a.transform.position.y, a.transform.position.z, a.boundingBoxSize.x, a.boundingBoxSize.y)
+        else {
+            // shortcut: assumes boundingBoxSize.x runs along the anchor local X (true in the emulator room); recheck on a headset.
+            val ax = a.transform.quaternion.rotateVector(Vector3(1f, 0f, 0f))
+            planes[a.anchorUUID] = TopCandidate(a.semantics.name, isTopFace(a.semantics.name, a.planeOrientation.name),
+                a.transform.position.x, a.transform.position.y, a.transform.position.z, a.boundingBoxSize.x, a.boundingBoxSize.y,
+                yawDeg = slabYawDeg(ax.x, ax.z, a.boundingBoxSize.x, a.boundingBoxSize.y))
+        }
         SharedPlan.top = pickTop(planes.values)
-        android.util.Log.i("MTPlane", "${u.event} ${a.semantics} ${a.planeOrientation} at ${a.transform.position} size ${a.boundingBoxSize} -> top=${SharedPlan.top?.semantic}")
+        android.util.Log.i("MTPlane", "${u.event} ${a.semantics} ${a.planeOrientation} at ${a.transform.position} size ${a.boundingBoxSize} -> top=${SharedPlan.top?.semantic} yaw=${SharedPlan.top?.yawDeg}")
     }
     PlaneTrackingManager.start()
     android.util.Log.i("MTPlane", "tracking state=${PlaneTrackingManager.state}")
@@ -74,7 +79,11 @@ fun SlabStage() {
     SpatialView(update = { _, _ ->
         scene.update(1.0, p.sink, p.pos, p.walk)
         val s = spotFor(SharedPlan.top)
-        origin?.let { o -> scene.root.components[TransformComponent::class.java]?.setPosition(Vector3(o.x + s.x, o.y + s.y, o.z + s.z)) }
+        origin?.let { o ->
+            val t = scene.root.components[TransformComponent::class.java]
+            t?.setPosition(Vector3(o.x + s.x, o.y + s.y, o.z + s.z))
+            t?.setEulerAngles(EulerAngles(0f, SharedPlan.top?.yawDeg ?: 0f, 0f))
+        }
     }) { content, _ ->
         scene.update(1.0, p.sink, p.pos, p.walk)
         content.addEntity(scene.root)

@@ -123,7 +123,7 @@ fun HomeStage() {
         }
         if (SharedPlan.stageOpen) {
             val top = SharedPlan.top
-            Text(if (top != null) "1:1 slab on the ${top.semantic.lowercase()} top found ${fmt(top.aboveFloor * 100.0)} cm above the floor"
+            Text(if (top != null) "1:1 slab on the ${top.semantic.lowercase()} top found ${fmt(top.aboveFloor * 100.0)} cm above the floor, turned ${fmt(top.yawDeg.toDouble())}° to its long edge"
                 else "1:1 slab on the 86 cm default spot: no counter-height surface found yet", color = Color(0xFF9DA7B3), fontSize = 16.sp)
         }
     }

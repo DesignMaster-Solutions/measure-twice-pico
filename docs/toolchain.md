@@ -72,4 +72,11 @@
     "turn left 72 degrees" framed it ([r1052-slab-on-detected-table.png](evidence/r1052-slab-on-detected-table.png)).
     `camera move` rejects "forward 3 meters" (needs "move forward 3 m").
 
-Next: turn the slab to the plane's long edge, then the video.
+17. Slab heading (`slabYawDeg` in `content/SlabTop.kt`): the anchor quaternion turns local X into Stage space
+    (`transform.quaternion.rotateVector`), its floor projection gives the yaw (X toward -Z is positive, the
+    `EulerAngles` convention), a quarter turn is added when the plane is deeper than wide, and the result is folded
+    into [-90, 90) because the slab is symmetric. Applied to the Stage root every frame with `setEulerAngles(0, yaw, 0)`;
+    the window line now ends "turned N° to its long edge". SlabTopTest 5 cases (17/17 total; seen red with the quarter
+    turn removed, the fold removed and the sign of z flipped).
+
+Next: the video with the real capture, then the Join (Rudy).
