@@ -1,0 +1,84 @@
+# Devpost submission text (draft, ready to paste)
+
+Fields of the PICO Space Program form, written against the Submission Requirements of the
+[Official Rules](https://pico-space-program.devpost.com/rules): inspiration, how it was built (AI tools and models,
+required for Best Use of Agentic Workflow), track and award categories, what was ported, future plans. Every claim
+below points to a file in this repo; nothing is planned work presented as done.
+
+- **Project name:** Measure Twice for PICO
+- **Tagline:** Lay an undermount sink cutout on the real stone top at 1:1 and walk the pencil marks before the cut.
+- **Track:** Android Track (PICO Spatial SDK 6.3.4, Kotlin)
+- **Award categories:** Best XR App Port; Best Use of Agentic Workflow
+- **Repository:** https://github.com/DesignMaster-Solutions/measure-twice-pico (public, MIT, license in About)
+- **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.1.0/measure-twice-pico-0.1.0.apk
+  (SHA-256 `434c131430b1fdb0835b962f710dbad677e9dbad259e3c6273ef855ff826bd59`)
+- **Video (1:59, PICO Emulator capture):** https://youtu.be/fYSU1wvtXfQ
+- **Testing instructions:** [TESTING.md](../TESTING.md)
+- **Built with:** kotlin, android, pico-spatial-sdk, pico-cli, pico-emulator, claude-code, gradle
+
+## Inspiration
+
+A stone shop cuts a sink hole into a vanity top once. If the cutout sits too close to the front or back edge, the
+thin rail cracks and the slab is scrap. Today the layout is a tape measure and a pencil. Measure Twice started as a
+SPECS Lens (github.com/DesignMaster-Solutions/measure-twice, created 17 Nov 2026, before this Submission Period)
+that lays the cutout at real size and walks the installer through the marks. The Lens had to fake the slab with a
+virtual stand-in; the PICO Platform has passthrough and plane tracking, so the slab can sit on the real top.
+
+## What it does
+
+- A window with a 122 x 56 cm vanity top, a 2D plan and a small 3D slab.
+- Three sample sinks (Oval, Rectangle, Large rectangle); 1 cm nudges and Center move the cutout, which never leaves
+  the top. The four rail distances update under the plan.
+- Lock is refused while the front or back rail is under the 7.5 cm sample shop minimum. Once locked, the
+  pencil-mark walk highlights each mark (four corners, then the faucet hole) on the plan and on the 3D slab; the
+  fifth "Marked" ends with the locked rails, for example "Done · Front 9.0 cm · Back 9.0 cm · Centered · 5 marks".
+- "On the stone 1:1" opens a mixed Stage with the slab at real size. Plane tracking places it on the first table
+  or cabinet top it finds (at least 40 x 30 cm, 50-120 cm above the floor) and turns it to the top's long edge; the
+  window says how high the top was found. Without a top it falls back to an 86 cm spot.
+
+## What was ported, and what is new in the Submission Period
+
+Ported from the Lens (TypeScript, Lens Studio) to Kotlin: the layout math and rail limits (`content/Layout.kt`) and
+the Lock / Marked / Unlock state machine of the Lens controller (`Walk`, same file), with the same assertions as the Lens
+self-check, now as unit tests.
+
+New for PICO, all built from 7 Dec 2026 (first commit 4abe10a): the Spatial SDK window and 2D plan, the 3D slab in a
+SpatialView (`content/Slab3D.kt`), the 1:1 mixed Stage sharing one plan with the window (`content/SlabStage.kt`),
+plane tracking that picks a counter-height top and measures height from the detected floor, and the heading that
+turns the slab to the top's long edge (`content/SlabTop.kt`).
+
+## How we built it
+
+Built by an AI coding agent: Claude Code running Claude Opus 5.5, with the PICO Spatial skills that
+`pico-cli setup --agent-tool claude-code` and `pico-cli project configure` install. The agent ran every step
+through the PICO CLI and logged it in [docs/toolchain.md](toolchain.md) (18 entries):
+
+1. `pico-cli setup`, `emulator install`, `project create --sdk-type spatial` for the toolchain and the project.
+2. `./gradlew assembleDebug testDebugUnitTest`: 17 unit tests (layout limits, mark walk, shared plan, 3D marks,
+   table-top choice, heading). Each test was seen failing on a mutated line before it passed.
+3. `pico-cli emulator start`, `app install`, `app launch` to run it in the PICO Emulator 6.3.0.
+4. `pico-cli interact act` and `interact query` so the agent clicks the buttons and reads the window text back, and
+   `pico-cli capture camera move` to walk the emulator camera to the table.
+5. `pico-cli capture screenshot` and `capture record` for the evidence in `docs/evidence/` and the demo video,
+   recorded by `docs/video/run.sh` in one pass and captioned with ffmpeg. No generated footage and no narration.
+
+What the emulator taught the agent, all in the log: `EulerAngles` takes degrees; a SpatialView origin is its own
+bounding-box centre, so the Stage spot goes through `convertPositionFrom`; the emulator living room reports table
+tops as `HORIZONTAL_DOWNWARD` and a 17 x 17 cm side table first, hence the size floor and the floor-relative height.
+
+The person on the team chose the use case, reviewed the results and owns the decisions; the agent wrote the code,
+the tests and this text.
+
+## Challenges and honest limits
+
+- No PICO headset here: everything ran in the official PICO Emulator, as the program allows.
+- The emulator reports every plane unrotated, so turning the slab to a rotated top is proven by unit test only.
+- Hand and eye input are not used yet; every control is a window button.
+- Sink sizes and the 7.5 cm shop minimum are samples, not an industry standard.
+
+## What's next
+
+- Run on a PICO headset and check the heading on a real, rotated stone top.
+- Eye-hand select for "Marked", so the installer keeps both hands on the pencil and the tape.
+- Find the slab edges, not just the plane, so the rails are measured to the real stone edge.
+- Shop-defined sink templates and minimums instead of the samples.

@@ -16,7 +16,7 @@ Below the plan, the same layout is drawn as a scaled 3D slab in a SpatialView in
 The slab turns to the long edge of the detected top (`slabYawDeg`; the emulator sends every plane unrotated, so the turned case is proven by unit test only).
 Demo video, real capture from the PICO Emulator driven by the agent through the PICO CLI: https://youtu.be/fYSU1wvtXfQ (1:59; recipe in `docs/video/`).
 Not done yet: hand/eye input, a headset run.
-To install and try it in the PICO Emulator (APK, steps, unit tests): [TESTING.md](TESTING.md).
+To install and try it in the PICO Emulator (APK, steps, unit tests): [TESTING.md](TESTING.md). Submission text (inspiration, what was ported, AI tools used): [docs/SUBMISSION.md](docs/SUBMISSION.md).
 Everything below the "Plan" heading is a plan, not a result.
 
 ## What it does (in the SPECS version)
