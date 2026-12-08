@@ -1,0 +1,6 @@
+Measure Twice for PICO: plan a vanity sink cutout on the stone before anyone cuts it. Pick the sink, nudge it 1 cm at a time, lock the layout, walk the 5 pencil marks, then open the slab at real size in a mixed Stage, placed on the table top found by plane tracking.
+
+Ported from the Snap Spectacles Lens to PICO Spatial SDK 6.3 (Kotlin). All footage is a real capture from the official PICO Emulator 6.3.0, driven by Claude Code through the PICO CLI.
+
+Code and toolchain log: https://github.com/DesignMaster-Solutions/measure-twice-pico
+Design Master Solutions LLC

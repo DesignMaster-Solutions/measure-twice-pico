@@ -1,0 +1,12 @@
+How an AI agent built it
+Claude Code drove the PICO CLI.
+Every step is logged in docs/toolchain.md.
+
+pico-cli project create --template stage
+./gradlew assembleDebug
+  17 unit tests, each seen failing first
+pico-cli emulator start / app install / launch
+pico-cli interact act / query
+  the agent clicks and reads the UI
+pico-cli capture screenshot / record
+  this video

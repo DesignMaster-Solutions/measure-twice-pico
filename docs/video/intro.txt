@@ -1,0 +1,8 @@
+Measure Twice for PICO
+Plan a vanity sink cutout
+before anyone cuts the stone.
+
+Ported from the Snap Spectacles Lens
+to PICO Spatial SDK 6.3 (Kotlin).
+All footage: real capture from the
+official PICO Emulator 6.3.0.

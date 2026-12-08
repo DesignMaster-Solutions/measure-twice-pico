@@ -82,4 +82,12 @@
     "turned 0.0° to its long edge" ([r1053-slab-heading-line.png](evidence/r1053-slab-heading-line.png)), so a turned
     plane is proven only by the unit test until a headset run.
 
-Next: the video with the real capture, then the Join (Rudy).
+18. Demo video (1:59, under the 3-minute rule): `docs/video/run.sh` force-stops the app, starts
+    `pico-cli capture record start --session mt-demo-r1054`, drives the whole flow with `pico-cli interact act`
+    (sink card, Left 1 cm x2, Center, Lock, Marked x5, On the stone 1:1) and `capture camera move` (forward 2 m,
+    turn left 72, look down 30), then `capture record stop` (95 s, 2160x2158). `docs/video/render.sh` crops it
+    square, burns the captions and adds three text cards (intro, how the agent built it, outro); no narration and
+    no generated footage. Public on YouTube: https://youtu.be/fYSU1wvtXfQ ;
+    contact sheet [r1054-demo-contact-sheet.jpg](evidence/r1054-demo-contact-sheet.jpg).
+
+Next: the Join (Rudy) and the submission form (text, APK, testing instructions).
