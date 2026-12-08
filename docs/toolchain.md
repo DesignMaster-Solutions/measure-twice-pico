@@ -77,6 +77,9 @@
     `EulerAngles` convention), a quarter turn is added when the plane is deeper than wide, and the result is folded
     into [-90, 90) because the slab is symmetric. Applied to the Stage root every frame with `setEulerAngles(0, yaw, 0)`;
     the window line now ends "turned N° to its long edge". SlabTopTest 5 cases (17/17 total; seen red with the quarter
-    turn removed, the fold removed and the sign of z flipped).
+    turn removed, the fold removed and the sign of z flipped). In the PICO Emulator 6.3.0 every plane quaternion is
+    identity, even after `camera move --text "turn left 30 degrees"` and reopening the Stage: the line reads
+    "turned 0.0° to its long edge" ([r1053-slab-heading-line.png](evidence/r1053-slab-heading-line.png)), so a turned
+    plane is proven only by the unit test until a headset run.
 
 Next: the video with the real capture, then the Join (Rudy).
