@@ -103,7 +103,7 @@ fun HomeStage() {
         val status = when (walk.phase) {
             Phase.POSITIONING -> if (lockOk) "Rails clear the ${fmt(shopMin)} cm shop minimum · " + summaryFor(rails, isCentered(rails, 0.5), 0)
                 else "Front or back rail under the ${fmt(shopMin)} cm shop minimum: lock blocked"
-            Phase.TRACING -> "Locked · mark ${walk.markIndex + 1} of 5: " + MARK_NAMES[if (sink.shape == SinkShape.OVAL) 1 else 0][walk.markIndex]
+            Phase.TRACING -> "Locked · " + currentMarkLabel(walk, sink)
             Phase.DONE -> "Done · " + walk.summary()
         }
         Text(status, color = if (walk.phase != Phase.POSITIONING || lockOk) OK else AMBER, fontSize = 18.sp)
@@ -128,9 +128,3 @@ fun HomeStage() {
         }
     }
 }
-
-// Order matches markPoints(): rect corners front-left, front-right, back-right, back-left; oval front, right, back, left.
-private val MARK_NAMES = listOf(
-    listOf("front-left corner", "front-right corner", "back-right corner", "back-left corner", "faucet hole"),
-    listOf("front of the oval", "right of the oval", "back of the oval", "left of the oval", "faucet hole"),
-)

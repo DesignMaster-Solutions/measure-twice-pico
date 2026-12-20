@@ -28,4 +28,21 @@ class WalkTest {
         val w = Walk().lock(railsFor(big, p.x, p.z), true, SHOP_MIN_DEFAULT).marked().unlock()
         assertEquals(Walk(), w)
     }
+
+    @Test fun pinchCountsOnlyOnTheCurrentMark() {
+        val p = startPosition(big)
+        assertEquals(Walk(), Walk().markedAt(0)) // not locked yet: pinching the stone does nothing
+        var w = Walk().lock(railsFor(big, p.x, p.z), true, SHOP_MIN_DEFAULT)
+        assertEquals(w, w.markedAt(1)) // wrong corner
+        assertEquals(w, w.markedAt(-1)) // an entity that is not a mark
+        repeat(5) { w = w.markedAt(it) }
+        assertEquals(Phase.DONE, w.phase)
+    }
+
+    @Test fun stoneNoteNamesTheMarkToPinch() {
+        val plan = Plan()
+        assertEquals("Lock the layout in the window to start marking", stoneNote(plan))
+        val w = plan.walk.lock(railsFor(plan.sink, plan.pos.x, plan.pos.z), true, SHOP_MIN_DEFAULT).markedAt(0)
+        assertEquals("Pencil mark 2 of 5: front-right corner, then pinch it", stoneNote(plan.copy(walk = w)))
+    }
 }

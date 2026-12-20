@@ -91,7 +91,26 @@ data class Walk(
         return copy(phase = if (next >= markCount) Phase.DONE else Phase.TRACING, markIndex = next)
     }
 
+    /** A pinch on the stone counts only on the current mark, so a hand passing over another one never skips a step. */
+    fun markedAt(i: Int) = if (i == markIndex) marked() else this
+
     fun summary() = lockedRails?.let { summaryFor(it, lockedCentered, markIndex) } ?: ""
+}
+
+// Order matches markPoints(): rect corners front-left, front-right, back-right, back-left; oval front, right, back, left.
+private val MARK_NAMES = listOf(
+    listOf("front-left corner", "front-right corner", "back-right corner", "back-left corner", "faucet hole"),
+    listOf("front of the oval", "right of the oval", "back of the oval", "left of the oval", "faucet hole"),
+)
+
+fun currentMarkLabel(w: Walk, s: Sink) =
+    "mark ${w.markIndex + 1} of 5: " + MARK_NAMES[if (s.shape == SinkShape.OVAL) 1 else 0][w.markIndex]
+
+/** The note floating behind the 1:1 slab, so the walk never sends the installer back to the window. */
+fun stoneNote(p: Plan) = when (p.walk.phase) {
+    Phase.POSITIONING -> "Lock the layout in the window to start marking"
+    Phase.TRACING -> "Pencil ${currentMarkLabel(p.walk, p.sink)}, then pinch it"
+    Phase.DONE -> "Done · " + p.walk.summary()
 }
 
 // 3D view of the slab (Slab3D.kt).

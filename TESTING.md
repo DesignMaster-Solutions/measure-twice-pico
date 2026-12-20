@@ -1,13 +1,13 @@
 # Testing Measure Twice in the PICO Emulator
 
 No headset is needed. Everything below was run on the official PICO Emulator 6.3.0 (macOS, Apple Silicon) on
-8 Dec 2026, starting from an emulator without the app.
+19 Dec 2026.
 
 ## 1. Get the APK
 
-Download `measure-twice-pico-0.1.0.apk` from the
-[v0.1.0 release](https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/tag/v0.1.0)
-(SHA-256 `434c131430b1fdb0835b962f710dbad677e9dbad259e3c6273ef855ff826bd59`), or build it:
+Download `measure-twice-pico-0.2.0.apk` from the
+[v0.2.0 release](https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/tag/v0.2.0)
+(SHA-256 `7ad6979e3a130078c5d8586d4749e6e842a83c744098323f72c4d6596641822a`), or build it:
 `./gradlew assembleDebug` with JDK 17 → `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## 2. Install and open
@@ -15,7 +15,7 @@ Download `measure-twice-pico-0.1.0.apk` from the
 With the PICO Emulator running (`pico-cli emulator start --avd <name>`):
 
 ```
-adb install -g measure-twice-pico-0.1.0.apk
+adb install -g measure-twice-pico-0.2.0.apk
 pico-cli app launch com.designmastersolutions.measuretwice
 ```
 
@@ -30,23 +30,26 @@ The window shows a 122 x 56 cm vanity top, a 2D plan and a small 3D slab.
 2. Nudge it with **Left 1 cm**, **Right 1 cm**, **Back 1 cm**, **Front 1 cm**, then **Center**. The rail
    distances under the plan update and the sink stays inside the top.
 3. Press **Lock** (it is refused while the front or back rail is under the 7.5 cm sample shop minimum). The pencil-mark walk starts: the current mark turns amber on the plan and on the slab.
-4. Press **Marked** five times. Each mark turns green; after the fifth the line reads the locked rails
-   (for example "Done · Front 9.0 cm · Back 9.0 cm · Centered · 5 marks").
-5. Press **On the stone 1:1**. A mixed Stage opens with the slab at real size. Plane tracking places it on the
+4. Press **On the stone 1:1**. A mixed Stage opens with the slab at real size. Plane tracking places it on the
    first table or cabinet top it finds (at least 40 x 30 cm, 50-120 cm above the floor); the window line says
-   how high it was found and how far it turned to the top's long edge. In the emulator living room it sits on the
+   how high it was found and how far it turned to the top's long edge. In the emulator room `bedroom_day` it sits on the
    round table by the window, 70.3 cm above the floor: walk or turn the emulator camera toward the window to see
-   it. **Close 1:1** closes the Stage; **New layout** starts over.
+   it.
+5. Look at the amber mark on the stone and pinch. It turns green and the next one turns amber; the note above the
+   back edge names it. Pinching any other mark changes nothing. After the fifth the note reads the locked rails
+   (for example "Done · Front 9.0 cm · Back 9.0 cm · Centered · 5 marks"). **Marked** in the window does the same.
+6. **Close 1:1** closes the Stage; **New layout** starts over.
 
-The same flow, recorded in the emulator: https://youtu.be/fYSU1wvtXfQ
+The same flow, recorded in the emulator: https://youtu.be/7eu7VyGi7QQ
 
 ## 4. Unit tests
 
-`./gradlew testDebugUnitTest` runs 17 tests (layout limits, mark walk, shared plan, 3D marks, table-top choice
+`./gradlew testDebugUnitTest` runs 19 tests (layout limits, mark walk, pinch on the current mark, shared plan, 3D marks, table-top choice
 and heading). Each was seen failing on a mutated line before it passed; the mutations are listed in
 [docs/toolchain.md](docs/toolchain.md).
 
 ## Known limits
 
 - The emulator reports every plane unrotated, so turning the slab to a rotated top is proven by unit test only.
-- Hand and eye input are not used yet; every control is a window button.
+- Pinch was tested with the input the emulator injects (`pico-cli emulator input tap --source eye_hand`), not with a
+  real hand. An injected tap is sometimes lost; repeat it.

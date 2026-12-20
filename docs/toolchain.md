@@ -90,4 +90,16 @@
     no generated footage. Public on YouTube: https://youtu.be/fYSU1wvtXfQ ;
     contact sheet [r1054-demo-contact-sheet.jpg](evidence/r1054-demo-contact-sheet.jpg).
 
+19. Pinch on the stone (v0.2.0): each mark got a `CollisionComponent` (sphere, 3x the drawn ball) and an
+    `InteractableComponent`; `detectSpatialTapGesture(context, TargetEntity.any())` on the Stage SpatialView finds the
+    mark and `Walk.markedAt(i)` moves on only when it is the current one. The note is an `AttachmentPanel` with a
+    `LookAtComponent` aimed at the viewer. WalkTest +2 cases (19/19 total; `pinchCountsOnlyOnTheCurrentMark` seen red
+    with the guard removed, `stoneNoteNamesTheMarkToPinch` with the instruction cut). In the PICO Emulator 6.3.0, `pico-cli emulator input tap --source eye_hand` did the five
+    marks to "Done"; with mark 3 current, taps landing on mark 5 were logged (`MTPinch`) and changed nothing.
+    Two traps: tap coordinates are the host viewport, not the pixels of a recording, so map them by logging which mark
+    each tap hits; and an injected tap is sometimes lost, so `docs/video/run.sh` repeats until the note changes.
+    The window is now 900 x 1160 dp, which removed an empty grey pane. The room in this log's entries 16 to 18 is
+    `bedroom_day`. Five marks done: [r1238-pinch-done.png](evidence/r1238-pinch-done.png). New demo video, 1:47, the
+    pinch walk at 2x as its caption says: https://youtu.be/7eu7VyGi7QQ
+
 Next: the Join (Rudy) and the submission form (text, APK, testing instructions).

@@ -4,9 +4,9 @@ Every step is logged in docs/toolchain.md.
 
 pico-cli project create --template stage
 ./gradlew assembleDebug
-  17 unit tests, each seen failing first
+  19 unit tests, each seen failing first
 pico-cli emulator start / app install / launch
-pico-cli interact act / query
-  the agent clicks and reads the UI
+pico-cli interact act / query, input tap
+  the agent clicks, pinches and reads the UI
 pico-cli capture screenshot / record
   this video

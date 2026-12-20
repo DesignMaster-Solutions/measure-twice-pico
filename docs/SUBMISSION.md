@@ -10,9 +10,9 @@ below points to a file in this repo; nothing is planned work presented as done.
 - **Track:** Android Track (PICO Spatial SDK 6.3.4, Kotlin)
 - **Award categories:** Best XR App Port; Best Use of Agentic Workflow
 - **Repository:** https://github.com/DesignMaster-Solutions/measure-twice-pico (public, MIT, license in About)
-- **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.1.0/measure-twice-pico-0.1.0.apk
-  (SHA-256 `434c131430b1fdb0835b962f710dbad677e9dbad259e3c6273ef855ff826bd59`)
-- **Video (1:59, PICO Emulator capture):** https://youtu.be/fYSU1wvtXfQ
+- **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.2.0/measure-twice-pico-0.2.0.apk
+  (SHA-256 `7ad6979e3a130078c5d8586d4749e6e842a83c744098323f72c4d6596641822a`)
+- **Video (1:47, PICO Emulator capture):** https://youtu.be/7eu7VyGi7QQ
 - **Testing instructions:** [TESTING.md](../TESTING.md)
 - **Built with:** kotlin, android, pico-spatial-sdk, pico-cli, pico-emulator, claude-code, gradle
 
@@ -35,6 +35,8 @@ virtual stand-in; the PICO Platform has passthrough and plane tracking, so the s
 - "On the stone 1:1" opens a mixed Stage with the slab at real size. Plane tracking places it on the first table
   or cabinet top it finds (at least 40 x 30 cm, 50-120 cm above the floor) and turns it to the top's long edge; the
   window says how high the top was found. Without a top it falls back to an 86 cm spot.
+- On the stone, look at the amber mark and pinch: it turns green and the next one lights up. Only the current mark
+  counts. A note above the back edge names the next mark and turns to the installer as they walk around.
 
 ## What was ported, and what is new in the Submission Period
 
@@ -45,16 +47,17 @@ self-check, now as unit tests.
 New for PICO, all built from 7 Dec 2026 (first commit 4abe10a): the Spatial SDK window and 2D plan, the 3D slab in a
 SpatialView (`content/Slab3D.kt`), the 1:1 mixed Stage sharing one plan with the window (`content/SlabStage.kt`),
 plane tracking that picks a counter-height top and measures height from the detected floor, and the heading that
-turns the slab to the top's long edge (`content/SlabTop.kt`).
+turns the slab to the top's long edge (`content/SlabTop.kt`), and gaze-and-pinch marking on the stone with the note
+that faces the installer (`content/SlabStage.kt`).
 
 ## How we built it
 
 Built by an AI coding agent: Claude Code running Claude Opus 5.5, with the PICO Spatial skills that
 `pico-cli setup --agent-tool claude-code` and `pico-cli project configure` install. The agent ran every step
-through the PICO CLI and logged it in [docs/toolchain.md](toolchain.md) (18 entries):
+through the PICO CLI and logged it in [docs/toolchain.md](toolchain.md) (19 entries):
 
 1. `pico-cli setup`, `emulator install`, `project create --sdk-type spatial` for the toolchain and the project.
-2. `./gradlew assembleDebug testDebugUnitTest`: 17 unit tests (layout limits, mark walk, shared plan, 3D marks,
+2. `./gradlew assembleDebug testDebugUnitTest`: 19 unit tests (layout limits, mark walk, pinch, shared plan, 3D marks,
    table-top choice, heading). Each test was seen failing on a mutated line before it passed.
 3. `pico-cli emulator start`, `app install`, `app launch` to run it in the PICO Emulator 6.3.0.
 4. `pico-cli interact act` and `interact query` so the agent clicks the buttons and reads the window text back, and
@@ -63,7 +66,7 @@ through the PICO CLI and logged it in [docs/toolchain.md](toolchain.md) (18 entr
    recorded by `docs/video/run.sh` in one pass and captioned with ffmpeg. No generated footage and no narration.
 
 What the emulator taught the agent, all in the log: `EulerAngles` takes degrees; a SpatialView origin is its own
-bounding-box centre, so the Stage spot goes through `convertPositionFrom`; the emulator living room reports table
+bounding-box centre, so the Stage spot goes through `convertPositionFrom`; the emulator room reports table
 tops as `HORIZONTAL_DOWNWARD` and a 17 x 17 cm side table first, hence the size floor and the floor-relative height.
 
 The person on the team chose the use case, reviewed the results and owns the decisions; the agent wrote the code,
@@ -73,12 +76,12 @@ the tests and this text.
 
 - No PICO headset here: everything ran in the official PICO Emulator, as the program allows.
 - The emulator reports every plane unrotated, so turning the slab to a rotated top is proven by unit test only.
-- Hand and eye input are not used yet; every control is a window button.
+- Pinch was tested with the input the emulator injects, not with a real hand.
 - Sink sizes and the 7.5 cm shop minimum are samples, not an industry standard.
 
 ## What's next
 
 - Run on a PICO headset and check the heading on a real, rotated stone top.
-- Eye-hand select for "Marked", so the installer keeps both hands on the pencil and the tape.
+- Test the pinch with real hands holding a pencil, and size the targets from that.
 - Find the slab edges, not just the plane, so the rails are measured to the real stone edge.
 - Shop-defined sink templates and minimums instead of the samples.

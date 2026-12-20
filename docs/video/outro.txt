@@ -1,3 +1,9 @@
 Measure Twice for PICO
-github.com/DesignMaster-Solutions/measure-twice-pico
+PICO Spatial SDK 6.3 · Kotlin
+
+All footage: real capture from the
+official PICO Emulator 6.3.0.
+
+github.com/DesignMaster-Solutions/
+measure-twice-pico
 Design Master Solutions LLC

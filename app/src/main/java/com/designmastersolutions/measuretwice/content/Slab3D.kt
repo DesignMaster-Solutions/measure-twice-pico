@@ -7,11 +7,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.pico.spatial.core.ecs.CollisionComponent
 import com.pico.spatial.core.ecs.Entity
+import com.pico.spatial.core.ecs.InteractableComponent
 import com.pico.spatial.core.ecs.ModelComponent
 import com.pico.spatial.core.ecs.ModelEntity
 import com.pico.spatial.core.ecs.TransformComponent
 import com.pico.spatial.core.ecs.resource.MeshResource
+import com.pico.spatial.core.ecs.resource.PhysicsMaterialResource
+import com.pico.spatial.core.ecs.resource.ShapeResource
 import com.pico.spatial.core.ecs.resource.UnlitMaterial
 import com.pico.spatial.core.math.Color4
 import com.pico.spatial.core.math.EulerAngles
@@ -51,6 +55,12 @@ internal class SlabScene(tiltDeg: Float = 40f) {
         marks.forEach(root::addChild)
         // Tip the top toward the viewer so the cutout reads as a plan on stone, not an edge.
         root.components[TransformComponent::class.java]?.setEulerAngles(EulerAngles(tiltDeg, 0f, 0f)) // degrees (radians gave ~1 deg in the emulator)
+    }
+
+    /** Makes the five marks pinchable. The target is 3x the drawn ball: a 3 cm ball alone is hard to aim at by eye. */
+    fun makeMarksPinchable() = marks.forEach {
+        it.components.set(CollisionComponent(listOf(ShapeResource.createSphere(3f)), PhysicsMaterialResource()))
+        it.components.set(InteractableComponent())
     }
 
     fun update(s: Double, sink: Sink, pos: Point2, walk: Walk) {
