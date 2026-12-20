@@ -6,6 +6,7 @@ import org.junit.Test
 
 // Oval card against a real catalog sink: Kohler K-2210 Caxton, whose spec sheet says
 // "Fits standard 14- x 17-inch countertop cutout" (https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf).
+// Rectangle card against the Kraus KCU-241 template (below).
 class RealSinkTest {
     private val oval = SINKS[0]
     private val inch = 2.54
@@ -22,4 +23,24 @@ class RealSinkTest {
         assertEquals(10.0, r.back, 1e-6)
         assertTrue(r.front >= SHOP_MIN_DEFAULT && r.back >= SHOP_MIN_DEFAULT)
     }
+
+    // Rectangle card against Kraus KCU-241 Elavo: the cut line of the manufacturer template DXF
+    // (linked on kraususa.com) is 455 x 295 mm with 9 mm corners; the template asks for at least
+    // 4.5 in (11.43 cm) from the wall for faucet clearance before cutting.
+    private val rect = SINKS[1]
+
+    @Test fun rectangleCardIsTheKrausKcu241CutLine() {
+        assertEquals(45.5, rect.w, 1e-6)
+        assertEquals(29.5, rect.h, 1e-6)
+        assertEquals(0.9, rect.radius, 1e-6)
+    }
+
+    @Test fun kcu241CenteredOnA22InchTopLeavesTheTemplateFaucetClearance() {
+        val p = startPosition(rect)
+        val r = railsFor(rect, p.x, p.z)
+        assertEquals(13.25, r.back, 1e-6)
+        assertTrue(r.back >= 4.5 * inch && r.front >= SHOP_MIN_DEFAULT)
+    }
+
+    @Test fun cardLabelKeepsTheHalfCentimetre() = assertEquals("45.5 x 29.5 cm", sizeLabel(rect))
 }

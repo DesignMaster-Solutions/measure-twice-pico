@@ -13,7 +13,7 @@ fabricators, to the PICO Platform for the [PICO Space Program](https://pico-spac
 (Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
 
 Status, 19 Dec 2026 (v0.2.0): the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
-the slab stand-in seen from above (122 x 56 cm), the three sample sink cards, the four rail distances, 1 cm nudges
+the slab stand-in seen from above (122 x 56 cm), the three sink cards (two from manufacturer cutouts), the four rail distances, 1 cm nudges
 and the shop-minimum check that blocks the lock (amber when a front/back rail is under 7.5 cm)
 ([screenshot](docs/evidence/r1048-sink-cards-rails.png)). Lock freezes the layout and starts the pencil-mark walk:
 the next mark (four corners, then the faucet hole) is highlighted and named, each "Marked" moves it on, and the
@@ -50,7 +50,7 @@ What gets ported, and what is new in the Submission Period (after 18 Nov 2026):
 | SPECS Lens (before 18 Nov) | PICO port (new) |
 |---|---|
 | Virtual slab stand-in | Slab top found by scene understanding; stand-in kept as fallback in the emulator |
-| Three sample sink cards | Same three samples, as spatial UI cards |
+| Three sink cards (Kohler K-2210, Kraus KCU-241, one sample) | Same three, as spatial UI cards |
 | Rail distances written on the stone | Same, as world-anchored labels |
 | Shop minimum slider (7.5 cm sample) | Same |
 | "Marked" button | Gaze and pinch on the mark itself, button kept |
@@ -63,7 +63,9 @@ Done = the 7 criteria from the SPECS design brief pass in the PICO Emulator, wit
 
 - No PICO headset here: emulator only, as the program allows ("No Headset Needed").
 - Scene understanding in the emulator uses its virtual rooms, not a real slab.
-- The Oval card is a real catalog cutout: Kohler K-2210 Caxton, whose [spec sheet](https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf) says "Fits standard 14- x 17-inch countertop cutout" (43 x 36 cm in the app, within 0.5 cm, `RealSinkTest`). Centered on the 22-inch (56 cm) top it leaves 10 cm front and back, above the 7.5 cm minimum. The two rectangle cards and the 7.5 cm minimum are still samples, not an industry standard.
+- The Oval card is a real catalog cutout: Kohler K-2210 Caxton, whose [spec sheet](https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf) says "Fits standard 14- x 17-inch countertop cutout" (43 x 36 cm in the app, within 0.5 cm, `RealSinkTest`). Centered on the 22-inch (56 cm) top it leaves 10 cm front and back, above the 7.5 cm minimum.
+- The Rectangle card is a real cut line too: Kraus KCU-241 Elavo, whose [undermount template DXF](https://images.salsify.com/raw/upload/s--Y0YzEY9e--/zlwbwambotccfwkhgmnn.dxf) (linked on the [product page](https://www.kraususa.com/kraus-kcu-241-rectangular-undermount-21-ceramic-bathroom-sink-in-white.html)) marks "Cut Along This Line" at 455 x 295 mm with 9 mm corners (45.5 x 29.5 cm in the app, exact, `RealSinkTest`). The same template asks for at least 4.5 in (11.4 cm) from the wall for faucet clearance; centered on the 22-inch top the back rail is 13.25 cm. The demo video was recorded with the earlier 46 x 33 cm sample.
+- The Large rectangle card and the 7.5 cm minimum are still samples, not an industry standard.
 
 ## Toolchain log
 

@@ -59,7 +59,7 @@ fun HomeStage() {
                         .clickable(enabled = positioning) { update(plan.selectSink(i)) }.padding(14.dp),
                 ) {
                     Text(s.name, color = Color.White, fontSize = 20.sp)
-                    Text("${s.w.toInt()} x ${s.h.toInt()} cm · ${s.inches}", color = Color(0xFFC9D1D9), fontSize = 16.sp)
+                    Text("${sizeLabel(s)} · ${s.inches}", color = Color(0xFFC9D1D9), fontSize = 16.sp)
                 }
             }
         }

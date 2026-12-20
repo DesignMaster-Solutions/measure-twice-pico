@@ -15,7 +15,7 @@ adb -s $D shell am force-stop $P; T0=$EPOCHREALTIME; cam reset
 pico-cli app launch $P -d $D >/dev/null 2>&1; sleep 6
 pico-cli capture record start -d $D --session $SES -o $OUT -t 180 2>&1 | grep -v '⣿' | tail -2
 T0=$EPOCHREALTIME
-act "Rectangle 46 x 33 cm · 18 x 13 in"; act "Left 1 cm"; act "Center"; act "Large rectangle 53 x 38 cm · 21 x 15 in"
+act "Rectangle 45.5 x 29.5 cm · 17.9 x 11.6 in"; act "Left 1 cm"; act "Center"; act "Large rectangle 53 x 38 cm · 21 x 15 in"
 act "Lock"; act "On the stone 1:1" 0
 cam "move left 4.1 m"; cam "move forward 2.3 m"; cam "look down 35 degrees" 2
 # Tap coordinates are the host viewport, not the pixels of the recording: mapped by logging which mark each tap hit.

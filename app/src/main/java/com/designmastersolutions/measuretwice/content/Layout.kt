@@ -12,12 +12,15 @@ enum class SinkShape { OVAL, RECT }
 
 data class Sink(val name: String, val shape: SinkShape, val w: Double, val h: Double, val radius: Double, val inches: String)
 
-// Sample sizes from the design brief (not a manufacturer's template).
+// Oval = Kohler K-2210 cutout, Rectangle = Kraus KCU-241 template cut line (see RealSinkTest); Large rectangle is a sample.
 val SINKS = listOf(
     Sink("Oval", SinkShape.OVAL, 43.0, 36.0, 0.0, "17 x 14 in"),
-    Sink("Rectangle", SinkShape.RECT, 46.0, 33.0, 2.0, "18 x 13 in"),
+    Sink("Rectangle", SinkShape.RECT, 45.5, 29.5, 0.9, "17.9 x 11.6 in"),
     Sink("Large rectangle", SinkShape.RECT, 53.0, 38.0, 2.0, "21 x 15 in"),
 )
+
+private fun cm(v: Double) = if (v % 1.0 == 0.0) v.toInt().toString() else v.toString()
+fun sizeLabel(s: Sink) = "${cm(s.w)} x ${cm(s.h)} cm"
 
 const val SLAB_W = 122.0
 const val SLAB_D = 56.0
