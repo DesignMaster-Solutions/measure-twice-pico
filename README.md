@@ -63,7 +63,7 @@ Done = the 7 criteria from the SPECS design brief pass in the PICO Emulator, wit
 
 - No PICO headset here: emulator only, as the program allows ("No Headset Needed").
 - Scene understanding in the emulator uses its virtual rooms, not a real slab.
-- Sink sizes and the shop minimum are samples, not an industry standard.
+- The Oval card is a real catalog cutout: Kohler K-2210 Caxton, whose [spec sheet](https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf) says "Fits standard 14- x 17-inch countertop cutout" (43 x 36 cm in the app, within 0.5 cm, `RealSinkTest`). Centered on the 22-inch (56 cm) top it leaves 10 cm front and back, above the 7.5 cm minimum. The two rectangle cards and the 7.5 cm minimum are still samples, not an industry standard.
 
 ## Toolchain log
 

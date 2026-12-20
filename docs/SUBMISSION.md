@@ -77,7 +77,7 @@ the tests and this text.
 - No PICO headset here: everything ran in the official PICO Emulator, as the program allows.
 - The emulator reports every plane unrotated, so turning the slab to a rotated top is proven by unit test only.
 - Pinch was tested with the input the emulator injects, not with a real hand.
-- Sink sizes and the 7.5 cm shop minimum are samples, not an industry standard.
+- The Oval card is a real catalog cutout: Kohler K-2210 Caxton, whose [spec sheet](https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf) says "Fits standard 14- x 17-inch countertop cutout" (43 x 36 cm in the app, within 0.5 cm, `RealSinkTest`). Centered on the 22-inch (56 cm) top it leaves 10 cm front and back, above the 7.5 cm minimum. The two rectangle cards and the 7.5 cm minimum are still samples, not an industry standard.
 
 ## What's next
 
