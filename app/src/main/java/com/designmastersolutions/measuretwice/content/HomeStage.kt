@@ -102,13 +102,14 @@ fun HomeStage() {
         }
         val lockOk = canLock(rails, shopMin)
         val status = when (walk.phase) {
-            Phase.POSITIONING -> if (lockOk) "Rails clear the ${fmt(shopMin)} cm shop minimum · " + summaryFor(rails, isCentered(rails, 0.5), 0)
+            Phase.POSITIONING -> if (lockOk && faucetNote != null) faucetNote
+                else if (lockOk) "Rails clear the ${fmt(shopMin)} cm shop minimum · " + summaryFor(rails, isCentered(rails, 0.5), 0)
                 else "Front or back rail under the ${fmt(shopMin)} cm shop minimum: lock blocked"
             Phase.TRACING -> "Locked · " + currentMarkLabel(walk, sink)
             Phase.DONE -> "Done · " + walk.summary()
         }
-        Text(status, color = if (walk.phase != Phase.POSITIONING || lockOk) OK else AMBER, fontSize = 18.sp)
-        if (walk.phase == Phase.POSITIONING && faucetNote != null) Text(faucetNote, color = AMBER, fontSize = 18.sp)
+        val statusOk = walk.phase != Phase.POSITIONING || (lockOk && faucetNote == null)
+        Text(status, color = if (statusOk) OK else AMBER, fontSize = 18.sp)
         val actions = when (walk.phase) {
             Phase.POSITIONING -> listOf("Lock" to { update(plan.copy(walk = walk.lock(rails, isCentered(rails, 0.5), shopMin))) })
             Phase.TRACING -> listOf("Marked" to { update(plan.copy(walk = walk.marked())) }, "Unlock" to { update(plan.copy(walk = walk.unlock())) })

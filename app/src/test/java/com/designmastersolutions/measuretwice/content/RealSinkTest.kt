@@ -73,7 +73,7 @@ class RealSinkTest {
     @Test fun appWarnsWhenTheBackRailMissesTheTemplateFaucetClearance() {
         val p = startPosition(large)
         val note = faucetClearanceNote(large, railsFor(large, p.x, p.z))
-        assertEquals("Back rail 10.9 cm is under the 11.4 cm faucet clearance on the sink template: move 1 cm toward the front", note)
+        assertEquals("Back 10.9 cm is under the 11.4 cm template faucet clearance · move 1 cm to the front", note)
         assertNull(faucetClearanceNote(large, railsFor(large, p.x, p.z + 1.0)))
     }
 

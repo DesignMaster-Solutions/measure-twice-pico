@@ -78,7 +78,7 @@ fun faucetClearanceNote(s: Sink, r: Rails): String? {
     val c = s.faucetClearance ?: return null
     if (r.back >= c - 1e-6) return null
     val move = kotlin.math.ceil(c - r.back - 1e-6).toInt()
-    return "Back rail ${fmt(r.back)} cm is under the ${fmt(c)} cm faucet clearance on the sink template: move $move cm toward the front"
+    return "Back ${fmt(r.back)} cm is under the ${fmt(c)} cm template faucet clearance · move $move cm to the front"
 }
 
 fun summaryFor(r: Rails, centered: Boolean, marks: Int): String {
