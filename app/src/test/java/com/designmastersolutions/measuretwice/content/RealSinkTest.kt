@@ -43,4 +43,28 @@ class RealSinkTest {
     }
 
     @Test fun cardLabelKeepsTheHalfCentimetre() = assertEquals("45.5 x 29.5 cm", sizeLabel(rect))
+
+    // Large rectangle card against Kraus KCU-251: the cut line of the manufacturer template DXF
+    // (https://images.salsify.com/raw/upload/s--O1qkmJFe--/iwzzgkywswhchba88fzc.dxf, linked on kraususa.com)
+    // is 506 x 342 mm with 9 mm corners; the same 4.5 in (11.43 cm) faucet clearance from the wall.
+    private val large = SINKS[2]
+
+    @Test fun largeRectangleCardIsTheKrausKcu251CutLine() {
+        assertEquals(50.6, large.w, 1e-6)
+        assertEquals(34.2, large.h, 1e-6)
+        assertEquals(0.9, large.radius, 1e-6)
+        assertEquals("50.6 x 34.2 cm", sizeLabel(large))
+    }
+
+    // Centered on a 22-inch top the back rail is 10.9 cm, under the template clearance:
+    // one 1 cm nudge toward the front fixes it and the front rail still clears the shop minimum.
+    @Test fun kcu251CenteredMissesTheTemplateClearanceAndOneNudgeFixesIt() {
+        val p = startPosition(large)
+        val centered = railsFor(large, p.x, p.z)
+        assertEquals(10.9, centered.back, 1e-6)
+        assertTrue(centered.back < 4.5 * inch)
+        val nudged = railsFor(large, p.x, p.z + 1.0)
+        assertTrue(nudged.back >= 4.5 * inch)
+        assertTrue(canLock(nudged, SHOP_MIN_DEFAULT))
+    }
 }

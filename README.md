@@ -50,7 +50,7 @@ What gets ported, and what is new in the Submission Period (after 18 Nov 2026):
 | SPECS Lens (before 18 Nov) | PICO port (new) |
 |---|---|
 | Virtual slab stand-in | Slab top found by scene understanding; stand-in kept as fallback in the emulator |
-| Three sink cards (Kohler K-2210, Kraus KCU-241, one sample) | Same three, as spatial UI cards |
+| Three sink cards (Kohler K-2210, Kraus KCU-241, Kraus KCU-251) | Same three, as spatial UI cards |
 | Rail distances written on the stone | Same, as world-anchored labels |
 | Shop minimum slider (7.5 cm sample) | Same |
 | "Marked" button | Gaze and pinch on the mark itself, button kept |
@@ -65,7 +65,8 @@ Done = the 7 criteria from the SPECS design brief pass in the PICO Emulator, wit
 - Scene understanding in the emulator uses its virtual rooms, not a real slab.
 - The Oval card is a real catalog cutout: Kohler K-2210 Caxton, whose [spec sheet](https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2210_spec.pdf) says "Fits standard 14- x 17-inch countertop cutout" (43 x 36 cm in the app, within 0.5 cm, `RealSinkTest`). Centered on the 22-inch (56 cm) top it leaves 10 cm front and back, above the 7.5 cm minimum.
 - The Rectangle card is a real cut line too: Kraus KCU-241 Elavo, whose [undermount template DXF](https://images.salsify.com/raw/upload/s--Y0YzEY9e--/zlwbwambotccfwkhgmnn.dxf) (linked on the [product page](https://www.kraususa.com/kraus-kcu-241-rectangular-undermount-21-ceramic-bathroom-sink-in-white.html)) marks "Cut Along This Line" at 455 x 295 mm with 9 mm corners (45.5 x 29.5 cm in the app, exact, `RealSinkTest`). The same template asks for at least 4.5 in (11.4 cm) from the wall for faucet clearance; centered on the 22-inch top the back rail is 13.25 cm. The demo video was recorded with the earlier 46 x 33 cm sample.
-- The Large rectangle card and the 7.5 cm minimum are still samples, not an industry standard.
+- The Large rectangle card is the Kraus KCU-251 cut line: its [undermount template DXF](https://images.salsify.com/raw/upload/s--O1qkmJFe--/iwzzgkywswhchba88fzc.dxf) (linked on the [product page](https://www.kraususa.com/kraus-kcu-251-rectangular-undermount-23-ceramic-bathroom-sink-in-white.html)) marks "Cut Along This Line" at 506 x 342 mm with 9 mm corners (50.6 x 34.2 cm in the app, exact, `RealSinkTest`). Centered on the 22-inch top its back rail is 10.9 cm, under the 4.5 in (11.4 cm) faucet clearance the same template asks for; one 1 cm nudge toward the front gives 11.9 cm back and 9.9 cm front, still above the shop minimum. The app does not check that clearance yet: the installer reads it on the rails. The demo video shows the earlier 53 x 38 cm sample on this card.
+- The 7.5 cm shop minimum is still a sample, not an industry standard.
 
 ## Toolchain log
 
