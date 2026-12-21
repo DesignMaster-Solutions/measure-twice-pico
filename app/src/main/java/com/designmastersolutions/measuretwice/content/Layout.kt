@@ -10,14 +10,18 @@ import kotlin.math.roundToInt
 
 enum class SinkShape { OVAL, RECT }
 
-data class Sink(val name: String, val shape: SinkShape, val w: Double, val h: Double, val radius: Double, val inches: String)
+data class Sink(val name: String, val shape: SinkShape, val w: Double, val h: Double, val radius: Double, val inches: String,
+    /** Wall-to-cutout faucet clearance the sink template asks for, in cm; null when the spec sheet gives none. */
+    val faucetClearance: Double? = null)
 
 // Oval = Kohler K-2210 cutout, Rectangle = Kraus KCU-241 and Large rectangle = Kraus KCU-251 template cut lines (see RealSinkTest).
 val SINKS = listOf(
     Sink("Oval", SinkShape.OVAL, 43.0, 36.0, 0.0, "17 x 14 in"),
-    Sink("Rectangle", SinkShape.RECT, 45.5, 29.5, 0.9, "17.9 x 11.6 in"),
-    Sink("Large rectangle", SinkShape.RECT, 50.6, 34.2, 0.9, "19.9 x 13.5 in"),
+    Sink("Rectangle", SinkShape.RECT, 45.5, 29.5, 0.9, "17.9 x 11.6 in", KRAUS_FAUCET_CLEARANCE),
+    Sink("Large rectangle", SinkShape.RECT, 50.6, 34.2, 0.9, "19.9 x 13.5 in", KRAUS_FAUCET_CLEARANCE),
 )
+
+const val KRAUS_FAUCET_CLEARANCE = 4.5 * 2.54 // "4.5 in" on the KCU-241/KCU-251 templates
 
 private fun cm(v: Double) = if (v % 1.0 == 0.0) v.toInt().toString() else v.toString()
 fun sizeLabel(s: Sink) = "${cm(s.w)} x ${cm(s.h)} cm"
@@ -68,6 +72,14 @@ fun isCentered(r: Rails, tolerance: Double) = abs(r.left - r.right) <= tolerance
 
 /** Front/back rails thinner than the shop minimum block the lock, as in the Lens. */
 fun canLock(r: Rails, shopMin: Double) = r.front >= shopMin - 1e-6 && r.back >= shopMin - 1e-6
+
+/** The template faucet clearance is a warning, not a lock rule: the shop decides (the walk itself is unchanged). */
+fun faucetClearanceNote(s: Sink, r: Rails): String? {
+    val c = s.faucetClearance ?: return null
+    if (r.back >= c - 1e-6) return null
+    val move = kotlin.math.ceil(c - r.back - 1e-6).toInt()
+    return "Back rail ${fmt(r.back)} cm is under the ${fmt(c)} cm faucet clearance on the sink template: move $move cm toward the front"
+}
 
 fun summaryFor(r: Rails, centered: Boolean, marks: Int): String {
     val lr = if (centered) "Centered" else "Off-center ${fmt(abs(r.left - r.right) / 2)} cm"

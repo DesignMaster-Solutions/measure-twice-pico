@@ -86,9 +86,10 @@ fun HomeStage() {
         }
         Slab3D(sink, pos, walk)
         val railColor = { v: Double -> if (v < shopMin - 1e-6) AMBER else OK }
+        val faucetNote = faucetClearanceNote(sink, rails)
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             listOf("Front" to rails.front, "Back" to rails.back, "Left" to rails.left, "Right" to rails.right).forEach { (n, v) ->
-                Text("$n ${fmt(v)} cm", color = railColor(v), fontSize = 20.sp)
+                Text("$n ${fmt(v)} cm", color = if (n == "Back" && faucetNote != null) AMBER else railColor(v), fontSize = 20.sp)
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -107,6 +108,7 @@ fun HomeStage() {
             Phase.DONE -> "Done · " + walk.summary()
         }
         Text(status, color = if (walk.phase != Phase.POSITIONING || lockOk) OK else AMBER, fontSize = 18.sp)
+        if (walk.phase == Phase.POSITIONING && faucetNote != null) Text(faucetNote, color = AMBER, fontSize = 18.sp)
         val actions = when (walk.phase) {
             Phase.POSITIONING -> listOf("Lock" to { update(plan.copy(walk = walk.lock(rails, isCentered(rails, 0.5), shopMin))) })
             Phase.TRACING -> listOf("Marked" to { update(plan.copy(walk = walk.marked())) }, "Unlock" to { update(plan.copy(walk = walk.unlock())) })

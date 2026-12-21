@@ -44,7 +44,7 @@ The same flow, recorded in the emulator: https://youtu.be/7eu7VyGi7QQ
 
 ## 4. Unit tests
 
-`./gradlew testDebugUnitTest` runs 19 tests (layout limits, mark walk, pinch on the current mark, shared plan, 3D marks, table-top choice
+`./gradlew testDebugUnitTest` runs 28 tests (layout limits, real sink cut lines and the template faucet clearance warning, mark walk, pinch on the current mark, shared plan, 3D marks, table-top choice
 and heading). Each was seen failing on a mutated line before it passed; the mutations are listed in
 [docs/toolchain.md](docs/toolchain.md).
 

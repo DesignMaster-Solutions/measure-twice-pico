@@ -1,6 +1,7 @@
 package com.designmastersolutions.measuretwice.content
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,5 +67,21 @@ class RealSinkTest {
         val nudged = railsFor(large, p.x, p.z + 1.0)
         assertTrue(nudged.back >= 4.5 * inch)
         assertTrue(canLock(nudged, SHOP_MIN_DEFAULT))
+    }
+
+    // The app now says it too: the back rail under the template clearance gets a note with the nudge that fixes it.
+    @Test fun appWarnsWhenTheBackRailMissesTheTemplateFaucetClearance() {
+        val p = startPosition(large)
+        val note = faucetClearanceNote(large, railsFor(large, p.x, p.z))
+        assertEquals("Back rail 10.9 cm is under the 11.4 cm faucet clearance on the sink template: move 1 cm toward the front", note)
+        assertNull(faucetClearanceNote(large, railsFor(large, p.x, p.z + 1.0)))
+    }
+
+    @Test fun noClearanceNoteWhenTheTemplateIsMetOrSilent() {
+        val r = startPosition(rect)
+        assertNull(faucetClearanceNote(rect, railsFor(rect, r.x, r.z)))
+        val o = startPosition(oval)
+        assertNull(oval.faucetClearance) // the K-2210 spec sheet gives no wall clearance
+        assertNull(faucetClearanceNote(oval, railsFor(oval, o.x, o.z)))
     }
 }
