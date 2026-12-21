@@ -10,7 +10,7 @@ below points to a file in this repo; nothing is planned work presented as done.
 - **Track:** Android Track (PICO Spatial SDK 6.3.4, Kotlin)
 - **Award categories:** Best XR App Port; Best Use of Agentic Workflow
 - **Repository:** https://github.com/DesignMaster-Solutions/measure-twice-pico (public, MIT, license in About)
-- **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.2.0/measure-twice-pico-0.2.0.apk
+- **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.3.0/measure-twice-pico-0.3.0.apk
   (SHA-256 `7ad6979e3a130078c5d8586d4749e6e842a83c744098323f72c4d6596641822a`)
 - **Video (1:47, PICO Emulator capture):** https://youtu.be/7eu7VyGi7QQ
 - **Testing instructions:** [TESTING.md](../TESTING.md)

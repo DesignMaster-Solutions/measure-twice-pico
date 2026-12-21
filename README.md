@@ -12,7 +12,7 @@ Port of [Measure Twice](https://github.com/DesignMaster-Solutions/measure-twice)
 fabricators, to the PICO Platform for the [PICO Space Program](https://pico-space-program.devpost.com/)
 (Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
 
-Status, 19 Dec 2026 (v0.2.0): the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
+Status, 21 Dec 2026 (v0.3.0, adds the Kraus faucet-clearance warning): the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
 the slab stand-in seen from above (122 x 56 cm), the three sink cards (two from manufacturer cutouts), the four rail distances, 1 cm nudges
 and the shop-minimum check that blocks the lock (amber when a front/back rail is under 7.5 cm)
 ([screenshot](docs/evidence/r1048-sink-cards-rails.png)). Lock freezes the layout and starts the pencil-mark walk:

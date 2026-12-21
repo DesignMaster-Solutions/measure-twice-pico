@@ -5,8 +5,8 @@ No headset is needed. Everything below was run on the official PICO Emulator 6.3
 
 ## 1. Get the APK
 
-Download `measure-twice-pico-0.2.0.apk` from the
-[v0.2.0 release](https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/tag/v0.2.0)
+Download `measure-twice-pico-0.3.0.apk` from the
+[v0.3.0 release](https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/tag/v0.3.0)
 (SHA-256 `7ad6979e3a130078c5d8586d4749e6e842a83c744098323f72c4d6596641822a`), or build it:
 `./gradlew assembleDebug` with JDK 17 → `app/build/outputs/apk/debug/app-debug.apk`.
 
@@ -15,7 +15,7 @@ Download `measure-twice-pico-0.2.0.apk` from the
 With the PICO Emulator running (`pico-cli emulator start --avd <name>`):
 
 ```
-adb install -g measure-twice-pico-0.2.0.apk
+adb install -g measure-twice-pico-0.3.0.apk
 pico-cli app launch com.designmastersolutions.measuretwice
 ```
 
