@@ -10,7 +10,7 @@ before the cut: look at the amber mark, pinch, and the next one lights up.
 
 Port of [Measure Twice](https://github.com/DesignMaster-Solutions/measure-twice), a SPECS Lens for stone
 fabricators, to the PICO Platform for the [PICO Space Program](https://pico-space-program.devpost.com/)
-(Build with AI). Target categories: Best XR App Port and Best Use of Agentic Workflow.
+(Build with AI). Target categories: Best XR Productivity & Tools Port (Emulator Project) and Best Use of Agentic Workflow.
 
 Status, 21 Dec 2026 (v0.3.0, adds the Kraus faucet-clearance warning): the Spatial SDK 6.3.4 app builds and runs in the PICO Emulator 6.3.0 as a 2D window with
 the slab stand-in seen from above (122 x 56 cm), the three sink cards (two from manufacturer cutouts), the four rail distances, 1 cm nudges

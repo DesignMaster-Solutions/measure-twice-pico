@@ -8,7 +8,7 @@ below points to a file in this repo; nothing is planned work presented as done.
 - **Project name:** Measure Twice for PICO
 - **Tagline:** Lay an undermount sink cutout on the real stone top at 1:1 and walk the pencil marks before the cut.
 - **Track:** Android Track (PICO Spatial SDK 6.3.4, Kotlin)
-- **Award categories:** Best XR App Port; Best Use of Agentic Workflow
+- **Award categories:** Best XR App Port; Best XR Productivity & Tools Port: Emulator Project; Best Use of Agentic Workflow
 - **Repository:** https://github.com/DesignMaster-Solutions/measure-twice-pico (public, MIT, license in About)
 - **APK:** https://github.com/DesignMaster-Solutions/measure-twice-pico/releases/download/v0.3.0/measure-twice-pico-0.3.0.apk
   (SHA-256 `7ad6979e3a130078c5d8586d4749e6e842a83c744098323f72c4d6596641822a`)
