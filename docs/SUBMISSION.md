@@ -57,7 +57,7 @@ Built by an AI coding agent: Claude Code running Claude Opus 5.5, with the PICO 
 through the PICO CLI and logged it in [docs/toolchain.md](toolchain.md) (19 entries):
 
 1. `pico-cli setup`, `emulator install`, `project create --sdk-type spatial` for the toolchain and the project.
-2. `./gradlew assembleDebug testDebugUnitTest`: 19 unit tests (layout limits, mark walk, pinch, shared plan, 3D marks,
+2. `./gradlew assembleDebug testDebugUnitTest`: unit tests (layout limits, mark walk, pinch, shared plan, 3D marks,
    table-top choice, heading). Each test was seen failing on a mutated line before it passed.
 3. `pico-cli emulator start`, `app install`, `app launch` to run it in the PICO Emulator 6.3.0.
 4. `pico-cli interact act` and `interact query` so the agent clicks the buttons and reads the window text back, and
@@ -88,3 +88,8 @@ the tests and this text.
 - Test the pinch with real hands holding a pencil, and size the targets from that.
 - Find the slab edges, not just the plane, so the rails are measured to the real stone edge.
 - Shop-defined sink templates and minimums instead of the sample minimum.
+
+## Team
+
+- Rodolfo Sales, Design Master Solutions LLC (Representative)
+- Alan de Bortolo (Non-Eligible Team Member)
